@@ -5,36 +5,822 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boletim Ribeira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sóbria, editorial, acolhedora
-   IDEA: capa de boletim impresso de salão
-   PICTURE: nome grande sobre faixa burgundy
-   COLOUR and TYPE: burgundy, creme, café; Pinyon Script + Inter
-   LAYOUT: uma coluna, capa e um aviso de teste */
-:root{color-scheme:light dark;--bg:light-dark(#f4ede2,#1c1412);--ink:light-dark(#2b1d17,#f4ede2);--wine:#5e1a24;--moss:#4a5a3a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Referência visual: portal editorial de previsão de tendências (branco, preto e cinzas, foto como protagonista) */
+:root{--wine:#111111;--wine2:#000000;--cream:#f3f3f1;--cream2:#e9e9e6;--card:#f3f3f1;--ink:#111111;--soft:#5a5a5a;--moss:#8a8a8a;--forest:#2b2b2b;--black:#0b0b0b;--line:#e4e4e1;--max:1440px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.cover{background:var(--wine);color:#f4ede2;padding:clamp(40px,8vw,96px) max(5vw,16px)}
-.cover h1{font:400 clamp(52px,11vw,120px)/1 "Pinyon Script",cursive;margin:0}
-.cover p{margin:16px 0 0;max-width:60ch;opacity:.9}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px}
-.box{border-left:4px solid var(--moss);padding:12px 18px;background:light-dark(#ebe1d1,#2a1f1b)}
-h2{font-size:24px;margin:0 0 10px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+a{color:inherit}
+img{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font:400 30px/1 "Pinyon Script",cursive;color:var(--wine);text-decoration:none;white-space:nowrap}
+nav.menu{display:flex;gap:28px;flex:1;justify-content:center}
+nav.menu a{text-decoration:none;font-size:14px;font-weight:500;color:var(--ink)}
+nav.menu a:hover{color:var(--wine)}
+.hd-right{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--soft);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 20px;font:500 14px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background .2s,color .2s}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.dark:hover{background:var(--wine)}
+.pill.light{background:#fff;color:var(--wine)}
+.pill.ghost{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
+.pill.ghost:hover{background:rgba(255,255,255,.12)}
+@media (max-width:980px){nav.menu{display:none}.hd-right .date{display:none}header.top .wrap{justify-content:space-between}}
+/* hero */
+.hero{background:#0f0f0f;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(48px,6vw,96px)}
+.collage{position:relative;aspect-ratio:1/0.92}
+.collage .ph{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#222}
+.collage .ph:nth-child(1){left:0;top:6%;width:54%;height:74%}
+.collage .ph:nth-child(2){right:4%;top:0;width:44%;height:52%}
+.collage .ph:nth-child(3){right:0;bottom:0;width:52%;height:48%;z-index:2}
+.hero .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px}
+.hero h1{font-weight:600;font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.02em;margin:22px 0 18px}
+.hero p.lede{font-size:18px;line-height:1.55;color:rgba(255,255,255,.86);max-width:44ch;margin:0 0 30px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.collage{order:2}}
+/* sections */
+section.band{padding:clamp(56px,7vw,104px) 0}
+section.band.cream{background:var(--cream)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+h2.sec{font-weight:600;font-size:clamp(34px,3.6vw,48px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 0}
+.sec-sub{font-size:17px;color:var(--soft);max-width:52ch;margin:10px 0 0}
+/* pautas */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pcard{background:var(--card);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;border:0;padding:0;text-align:left;font:inherit;color:inherit;transition:transform .2s}
+.pcard:hover{transform:translateY(-3px)}
+.pcard .media{aspect-ratio:4/3;border-radius:16px;overflow:hidden;margin:0}
+.pcard .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard .n{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--wine);text-transform:uppercase}
+.pcard h3{font-size:19px;font-weight:600;line-height:1.3;margin:0}
+.pcard .meta{font-size:13px;color:var(--soft);margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.pcard .meta b{font-weight:500;color:var(--ink)}
+@media (max-width:1100px){.pgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.pgrid .pcard{flex:0 0 min(78vw,320px);scroll-snap-align:start}}
+.reservas{margin-top:28px;font-size:14px;color:var(--soft)}
+.reservas b{color:var(--ink);font-weight:500}
+/* feature */
+.feature{display:grid;grid-template-columns:2fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:56px}
+.feature.rev{grid-template-columns:1fr 2fr}
+.feature.rev .fmedia{order:2}
+.fmedia{aspect-ratio:16/10;border-radius:16px;overflow:hidden;cursor:pointer}
+.ftext h2{font-weight:600;font-size:clamp(34px,3.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 16px}
+.ftext h3{font-weight:500;font-size:24px;line-height:1.3;margin:0 0 14px}
+.ftext p{color:var(--soft);margin:0 0 20px}
+.ulink{font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:var(--wine);font-weight:600}
+.ulink::after{content:" \2192"}
+@media (max-width:860px){.feature,.feature.rev{grid-template-columns:1fr}.feature.rev .fmedia{order:0}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+.card{cursor:pointer;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:12px}
+.card .media{aspect-ratio:4/3;border-radius:16px;overflow:hidden}
+.card .lbl{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#111;border:1px solid #111;border-radius:999px;padding:4px 10px;align-self:flex-start}
+.card h4{font-size:18px;font-weight:600;line-height:1.32;margin:0}
+.card:hover h4{text-decoration:underline;text-underline-offset:4px}
+.stars{color:var(--wine);letter-spacing:2px;font-size:14px}
+.stars .off{color:#d4d4d0}
+.card .src{font-size:13px;color:var(--soft)}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .media img,.pcard:hover .media img,.fmedia:hover img{transform:scale(1.03)}
+/* typographic cover */
+.cover{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2vw,26px);color:var(--cream)}
+.cover.corte{background:#1b1b1b}
+.cover.penteado{background:#3a3a3a}
+.cover.cor{background:#dcdcd8;color:#111}
+.cover .ctag{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.cover .ctitle{font-weight:600;font-size:clamp(17px,1.5vw,22px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cover .cscript{font:400 26px/1 "Pinyon Script",cursive;opacity:.55}
+.fmedia .cover .ctitle{font-size:clamp(24px,2.6vw,38px)}
+/* panel */
+.scrim{position:fixed;inset:0;background:rgba(18,16,16,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+aside.panel{position:fixed;top:0;right:0;height:100%;width:min(560px,100vw);background:#fff;z-index:70;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto;box-shadow:-20px 0 50px rgba(0,0,0,.15)}
+aside.panel.on{transform:none}
+.panel .phead{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);z-index:2}
+.panel .close{border:1px solid var(--line);background:#fff;border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--ink)}
+.panel .pbody{padding:24px 28px 48px}
+.panel .pmedia{aspect-ratio:16/10;border-radius:16px;overflow:hidden;margin-bottom:22px}
+.panel h2{font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:10px 0 12px}
+.panel h5{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin:26px 0 8px}
+.panel p{margin:0 0 12px;color:var(--soft)}
+.panel .adapt{background:var(--cream);border-left:3px solid var(--moss);border-radius:0 12px 12px 0;padding:14px 16px;color:var(--ink)}
+.panel .orig{font-style:italic}
+.panel ol.slides{padding:0;margin:0;list-style:none;counter-reset:s}
+.panel ol.slides li{counter-increment:s;border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px 52px;margin-bottom:10px;position:relative}
+.panel ol.slides li::before{content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.panel ol.slides .arte{display:block;font-size:13px;color:var(--moss);margin-top:6px}
+.panel .tags{font-size:14px;color:var(--wine);word-spacing:4px}
+/* footer */
+footer{background:var(--black);color:#8f8f8f;padding:72px 0 40px;overflow:hidden}
+footer .giant{font:400 clamp(72px,15vw,230px)/0.95 "Pinyon Script",cursive;color:#2a2a2a;white-space:nowrap;margin:0 0 36px}
+footer .row{display:flex;flex-wrap:wrap;gap:16px 48px;font-size:14px;border-top:1px solid #262626;padding-top:24px}
+footer .row b{color:#f0f0f0;font-weight:500}
 </style>
 </head>
 <body>
-<section class="cover">
-  <h1>Boletim Ribeira</h1>
-  <p>Penteados, cortes e coloração. Toda segunda, as pautas da semana do Luci Ribeira Hair Studio.</p>
-</section>
-<section class="band">
-  <div class="box">
-    <h2>Página de teste</h2>
-    <p>Publicação automática Drive → GitHub funcionando. A primeira edição entra aqui em breve.</p>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#topo">Boletim Ribeira</a>
+  <nav class="menu"><a href="#cortes">Cortes</a><a href="#penteados">Penteados</a><a href="#cor">Cor e Química</a><a href="#pautas">Pautas da Semana</a></nav>
+  <div class="hd-right"><span class="date">Edição 01 · 7 dez 2026</span><a class="pill dark" href="#pautas">Ver pautas</a></div>
+</div></header>
+
+<section class="hero" id="topo"><div class="wrap">
+  <div class="collage" id="collage"></div>
+  <div>
+    <span class="tag">Edição 01 · Semana de 7 de dezembro</span>
+    <h1>O corte de 2027 trabalha por dentro, e o penteado de verão aceita a maresia</h1>
+    <p class="lede">Camadas invisíveis, fio fino depois dos 40, mãe da noiva e ruivo que dura no sol. Vinte matérias da semana e cinco pautas prontas para o @ribeiraluci.</p>
+    <div class="btns"><a class="pill light" href="#pautas">Pautas da semana</a><a class="pill ghost" href="#cortes">Ler cortes</a></div>
   </div>
-</section>
+</div></section>
+
+<section class="band" id="pautas"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Carrosséis para o Instagram</div><h2 class="sec">Pautas da semana</h2><p class="sec-sub">Duas de corte, duas de penteado e uma de cor. Clique para ver slides, direção de arte, legenda e hashtags.</p></div></div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="reservas" id="reservas"></div>
+</div></section>
+
+<section class="band cream" id="cortes"><div class="wrap" data-ed="corte"></div></section>
+<section class="band" id="penteados"><div class="wrap" data-ed="penteado"></div></section>
+<section class="band cream" id="cor"><div class="wrap" data-ed="cor"></div></section>
+
+<footer><div class="wrap">
+  <p class="giant">Boletim Ribeira</p>
+  <div class="row"><span>Edição <b>nº 01</b></span><span>Publicada em <b>7 de dezembro de 2026</b></span><span>Fontes lidas <b>32</b></span><span>Próximo rodízio de fontes <b>04/01/2027</b></span><span>Luci Ribeira Hair Studio · Itajaí SC</span></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="phead"><span class="eyebrow" id="peyebrow"></span><button class="close" id="pclose" aria-label="Fechar">×</button></div>
+  <div class="pbody" id="pbody"></div>
+</aside>
+
+<script>
+const materias = [
+  {
+    id: "c1",
+    title: "The Haircut Trends of Winter 2027, According to Stylists",
+    tituloPt: "Os cortes de 2027 segundo cabeleireiros americanos",
+    url: "https://www.marieclaire.com/beauty/hair/haircut-trends-winter-2027/",
+    imageUrl: "https://cdn.mos.cms.futurecdn.net/26ZnptSmnWmq7dhvFyeeXP-1920-80.jpg",
+    fonte: "Marie Claire (EUA)",
+    editoria: "corte",
+    tipo: "tendência",
+    estrelas: 4,
+    data: "2026-12-01",
+    resumo: "Três cabeleireiros americanos comentam oito cortes para a próxima temporada. As camadas de volume começam na altura da maçã do rosto ou do queixo e mantêm as pontas cheias. O midi esculpido para na clavícula, com perímetro limpo e camadas internas discretas para as pontas não afinarem. O bob arredondado fica na mandíbula, com pontas biseladas para dentro. O shag suave não pode ter camadas curtas demais, senão o desenho fica triangular. O power bob mantém perímetro reto, com risca ao meio ou lateral profunda.",
+    adaptacao: "Lá é inverno. Aqui, o midi na clavícula e o bob na mandíbula funcionam bem no verão porque permitem prender o cabelo. O shag pede cuidado com a umidade de Itajaí, que abre volume nas camadas mais curtas.",
+    origem: "EUA"
+  },
+  {
+    id: "c2",
+    title: "8 cortes para dar volume aos cabelos finos e ralos",
+    tituloPt: "Camadas invisíveis e corte reto: como dar volume ao fio fino",
+    url: "https://stealthelook.com.br/8-cortes-para-dar-volume-aos-cabelos-finos-e-ralos/",
+    imageUrl: "https://static.stealthelook.com.br/wp-content/uploads/2025/03/long-bob-em-camadas-20250312222959.jpg",
+    fonte: "Steal the Look",
+    editoria: "corte",
+    tipo: "dica",
+    estrelas: 5,
+    data: "2025-03-12",
+    resumo: "O guia reúne cortes para fio fino e ralo, queixa comum na maturidade. O corte reto, sem desbaste nem texturização, deixa as pontas mais grossas e o comprimento mais denso. As camadas internas, ou invisíveis, sustentam o comprimento sem afinar, enquanto as camadas visíveis tradicionais podem deixar o cabelo com aspecto mais ralo. O long bob em camadas e o bob com franja cortininha dão movimento que simula densidade. O pixie funciona, mas pede aparos frequentes.",
+    adaptacao: "Técnica que conversa com o clima de Itajaí: camada interna tira peso sem criar degraus aparentes, que armam com umidade e maresia.",
+    origem: "BR"
+  },
+  {
+    id: "c3",
+    title: "Cortes de cabelo feminino 2027: saiba o que é tendência",
+    tituloPt: "Soft bob, bixie e camadas longas: o panorama dos cortes de 2027",
+    url: "https://www.belezanaweb.com.br/loucas-por-beleza/cortes-de-cabelo-feminino-2027-saiba-o-que-e-tendencia/",
+    imageUrl: "https://cdn.gbmedia.com.br/blog/f_auto,q_auto:good/wordpress/prd/sites/1/2026/09/22095404/BLZ_loucas_2026_setembro_cortes_de_cabelo_feminino_2027.jpg",
+    fonte: "Loucas por Beleza",
+    editoria: "corte",
+    tipo: "tendência",
+    estrelas: 4,
+    data: "2026-09-22",
+    resumo: "O blog brasileiro organiza os cortes de 2027. O soft bob tem linhas suaves e acabamento menos rígido, e sua versão longa é o lob. O bixie é um híbrido de pixie e bob, um pouco mais longo que o pixie. As camadas longas, inspiradas no butterfly e no shaggy, dão leveza a quem quer manter o comprimento. As franjas curtas, micro ou volumosas, mudam o rosto sem mexer no resto do cabelo, mas pedem manutenção frequente.",
+    adaptacao: "Panorama brasileiro, já pensado para o verão. Bob e bixie secam rápido e liberam a nuca; franja curta no calor pede conversa antes de cortar.",
+    origem: "BR"
+  },
+  {
+    id: "c4",
+    title: "3 cortes de cabelo curto para o verão",
+    tituloPt: "Bob, shaggy e pixie: três curtos para o verão",
+    url: "https://www.belezanaweb.com.br/loucas-por-beleza/3-cortes-de-cabelo-curto-para-apostar-neste-verao/",
+    imageUrl: "https://cdn.gbmedia.com.br/blog/f_auto,q_auto:good/wordpress/prod/sites/1/2019/11/28191123/banner-loucas_va%CC%81-de-curto.png",
+    fonte: "Loucas por Beleza",
+    editoria: "corte",
+    tipo: "dica",
+    estrelas: 3,
+    data: "2023-01-13",
+    resumo: "O texto apresenta três curtos para o calor. O bob, versão moderna do chanel, vai do maxilar ao ombro e aceita acabamento sólido, irregular, graduado ou em camadas, por isso é o indicado para quem corta curto pela primeira vez. O shaggy tem muitas camadas, costuma vir com franja e valoriza a textura natural. O pixie, ou joãozinho, pede ousadia e é o que mais exige manutenção, porque perde a forma conforme cresce.",
+    adaptacao: "Curto é o corte mais prático para o verão do litoral. O shaggy com muitas camadas arma mais com a maresia; o bob graduado segura melhor a forma.",
+    origem: "BR"
+  },
+  {
+    id: "c5",
+    title: "Estes penteados deixam o cabelo fino com aparência mais cheia e encorpada",
+    tituloPt: "Cabelo fino ganha corpo com corte no ombro e base reta",
+    url: "https://www.correiobraziliense.com.br/cbradar/estes-penteados-deixam-o-cabelo-fino-com-aparencia-mais-cheia-e-encorpada/",
+    imageUrl: "https://www.correiobraziliense.com.br/cbradar/wp-content/uploads/2026/11/estes-penteados-deixam-cabelo-fino-aparencia.jpeg",
+    fonte: "Correio Braziliense",
+    editoria: "corte",
+    tipo: "análise",
+    estrelas: 5,
+    data: "2026-11-27",
+    resumo: "A matéria recomenda o corte na altura do ombro, com base reta e poucas camadas, para quem tem fio fino. O argumento é que a ponta cheia dá impressão de densidade, enquanto camadas demais tiram o pouco volume que existe. O texto cita estudo publicado no British Journal of Dermatology segundo o qual o diâmetro do fio no topo da cabeça aumenta até por volta dos 40 a 45 anos e depois começa a diminuir, o que explica a sensação de cabelo mais ralo na maturidade.",
+    adaptacao: "Fala direto com a cliente madura da Luci. Base reta segura melhor o volume também no calor úmido, e o comprimento no ombro ainda permite prender nos dias quentes.",
+    origem: "BR"
+  },
+  {
+    id: "c6",
+    title: "6 cortes de cabelo chanel para quem deseja atualizar o visual em 2026",
+    tituloPt: "Seis versões do chanel e para quem cada uma funciona",
+    url: "https://elle.com.br/beleza/cortes-de-cabelo-chanel",
+    imageUrl: "https://images.elle.com.br/2025/12/520232629_18510000100046807_5375047608064192620_n.jpg",
+    fonte: "Elle Brasil",
+    editoria: "corte",
+    tipo: "análise",
+    estrelas: 4,
+    data: "2025-12-21",
+    resumo: "A Elle Brasil organiza seis variações do chanel. O clássico polido fica no queixo, com risca lateral e pontas alinhadas, e rende mais em cabelo liso. O micro chanel, na altura da boca, pede mandíbula marcada. O chanel com franja reta ganhou textura menos rígida. O chanel longo chega ao ombro. O cacheado usa camadas estratégicas para não formar triângulo. O desfiado dá movimento contínuo a fios finos.",
+    adaptacao: "Chanel é corte de verão por natureza: deixa a nuca livre e seca rápido. O micro chanel exige retoque frequente para manter o desenho.",
+    origem: "BR"
+  },
+  {
+    id: "c7",
+    title: "Haircuts and Hairstyles for Women Over 60",
+    tituloPt: "Cortes para mulheres acima de 60: óculos, fio fino e formato do rosto",
+    url: "https://us.davines.com/blogs/news/haircuts-and-hairstyles-women-over-60",
+    imageUrl: "https://us.davines.com/cdn/shop/articles/1780605636_1780504589_1780504571_1780504483_1780504195_1780504181_1780504049_1780503842_1780503686_1780503626_1780503395_1780503369_1780503357_1780503298_1780503278_1780503037_1780503_a16f0dfc-3a0a-4a28-87ed-80856dc22f1d_600x.jpg?v=1780605680",
+    fonte: "Davines",
+    editoria: "corte",
+    tipo: "dica",
+    estrelas: 5,
+    data: "2026-06-04",
+    resumo: "O guia da Davines para mulheres acima de 60 traz um conselho prático: levar os óculos ao salão, para que a franja e as camadas do rosto sejam cortadas no comprimento certo sobre a haste. Para fio fino ou rarefeito, indica comprimentos curtos e médios, como bob, lob e pixie, e cortes retos ou angulados que dão dimensão. Por formato de rosto: quadrado pede camadas com movimento; redondo, franja lateral ou corte assimétrico e altura no topo, evitando o bob reto; coração, bob clássico ou lob reto.",
+    adaptacao: "Público central da Luci. Franja no calor úmido precisa ser cortada respeitando a textura para não colar na testa.",
+    origem: "Itália"
+  },
+  {
+    id: "c8",
+    title: "Why The Short Hair Skills Gap Is A Business Problem",
+    tituloPt: "Corte curto feminino: a técnica que forma a cliente mais fiel",
+    url: "https://creativeheadmag.com/explore-featured/why-the-short-hair-skills-gap-is-a-business-problem/",
+    imageUrl: "https://creativeheadmag.com/wp-content/uploads/2026/03/2-1.png",
+    fonte: "Creative Head",
+    editoria: "corte",
+    tipo: "análise",
+    estrelas: 4,
+    data: "2026-03-12",
+    resumo: "A revista profissional britânica ouve a dona de salão Laura Denton: cabeleireiros recém-formados evitam cabelo curto por falta de prática, e o salão perde clientes por isso. Pela experiência dela, a cliente de corte curto feminino volta a cada 5 a 6 semanas, enquanto a de balayage aparece 2 ou 3 vezes por ano. São números de casa, não estudo formal. A conclusão é que cortar curto bem exige técnica e gera a cliente mais fiel da agenda.",
+    adaptacao: "Argumento de negócio para o studio: corte na tesoura bem feito gera retorno frequente. Os números são de um salão inglês, não do mercado brasileiro.",
+    origem: "Reino Unido"
+  },
+  {
+    id: "p1",
+    title: "I'm Lifting the Veil on Bridal Beauty: Every Elegant Hair, Nail, and Makeup Trend to Know for 2027",
+    tituloPt: "Desfiles de noiva 2027: coque texturizado e efeito molhado",
+    url: "https://www.whowhatwear.com/beauty/bridal-fashion-week-beauty-trends-2027",
+    imageUrl: "https://cdn.mos.cms.futurecdn.net/AJt2UZHTbYVjNwHHRJy69D.gif",
+    fonte: "Who What Wear",
+    editoria: "penteado",
+    tipo: "tendência",
+    estrelas: 4,
+    data: "2026-04-17",
+    resumo: "Leitura dos desfiles de noiva da temporada 2027 em Nova York. Alexandra Grecco mostrou cortes curtos com dimensão e coques texturizados sob véus amplos, plumas e arranjos aramados. House of Gilles levou cabelo penteado para trás com efeito molhado. Monique Lhuillier e Sarah Seven apostaram em textura com dimensão. Os produtos citados são sprays de textura e cremes antifrizz, para dar corpo sem perder o controle do fio.",
+    adaptacao: "Coque texturizado resiste melhor à umidade do litoral do que o liso polido. O efeito molhado funciona em cerimônia à noite, longe do sol forte.",
+    origem: "EUA"
+  },
+  {
+    id: "p2",
+    title: "Penteados para casamento: 40 modelos para noiva, madrinha e convidada",
+    tituloPt: "Penteados para casamento: 40 ideias para noiva, madrinha e convidada",
+    url: "https://revista.icasei.com.br/penteados-para-casamento/",
+    imageUrl: "https://revista.icasei.com.br/wp-content/uploads/2025/07/penteado-para-casamento1.jpg",
+    fonte: "Revista iCasei",
+    editoria: "penteado",
+    tipo: "tendência",
+    estrelas: 4,
+    data: "2026-12-05",
+    resumo: "Guia atualizado em dezembro com 40 ideias separadas por papel: noiva, madrinha, convidada e mães. As tendências citadas são textura natural, coque banana desfeito, coque com nó torcido e pontas soltas, ondas polidas com risca lateral e volume anos 60. Para calor, vento e cerimônia ao ar livre, a indicação é semipreso ou rabo, com fixação flexível e antifrizz. O texto lembra que convidada não usa véu nem coroa de flores.",
+    adaptacao: "Já escrito para o Brasil. Em Itajaí e Balneário Camboriú, casamento de verão ao ar livre torna a fixação flexível obrigatória.",
+    origem: "BR"
+  },
+  {
+    id: "p3",
+    title: "Penteados para Mãe da Noiva",
+    tituloPt: "Penteado para a mãe da noiva: decote, rosto e teste",
+    url: "https://revista.icasei.com.br/penteados-para-mae-de-noiva/",
+    imageUrl: "https://revista.icasei.com.br/wp-content/uploads/2025/12/shutterstock_2490274003.jpg",
+    fonte: "Revista iCasei",
+    editoria: "penteado",
+    tipo: "dica",
+    estrelas: 5,
+    data: "2026-12-05",
+    resumo: "O guia orienta a mãe da noiva a escolher o penteado começando pelo vestido. Decote fechado pede cabelo preso. Decote de um ombro só leva o volume para o lado vazio. Rosto redondo pede altura no topo; testa larga pede volume arredondado, sem topo alto. Cabelo curto vai bem com textura polida e topete discreto; cabelo médio, com semipreso ou coque baixo de risca lateral. A recomendação final é fazer teste levando o brinco e a foto do decote.",
+    adaptacao: "Une penteado e o público maduro da Luci. Temporada de casamento no Brasil vai de dezembro a março.",
+    origem: "BR"
+  },
+  {
+    id: "p4",
+    title: "Vai passar o Réveillon na praia? Cinco penteados bonitos que não precisam de cabelo perfeitamente alinhado",
+    tituloPt: "Réveillon na praia: cinco penteados que aceitam vento e umidade",
+    url: "https://www.correiobraziliense.com.br/cbradar/penteados-reveillon-praia-2027/",
+    imageUrl: "https://www.correiobraziliense.com.br/cbradar/wp-content/uploads/2026/11/Hairstyles_at_beach_22e82863-1.jpg",
+    fonte: "Correio Braziliense",
+    editoria: "penteado",
+    tipo: "dica",
+    estrelas: 5,
+    data: "2026-11-19",
+    resumo: "Cinco penteados para a virada na praia que aceitam vento e umidade: coque baixo solto, trança lateral frouxa, semipreso com piranha, rabo baixo com laço e cachos naturais. O texto lembra que a maresia mexe na definição dos cachos sem necessariamente estragar o visual. Pede acessórios firmes, mas sem machucar, e cita a Academia Americana de Dermatologia sobre o risco de alopecia de tração com penteados apertados usados com frequência.",
+    adaptacao: "Cenário exato de Itajaí e Balneário Camboriú no fim do ano. Serve para Réveillon e para casamento pé na areia.",
+    origem: "BR"
+  },
+  {
+    id: "p5",
+    title: "9 inspirações para penteado para formatura",
+    tituloPt: "Nove penteados de formatura que aguentam da colação à pista",
+    url: "https://elle.com.br/beleza/penteado-para-formatura",
+    imageUrl: "https://images.elle.com.br/2026/01/penteado-para-formatura.png",
+    fonte: "Elle Brasil",
+    editoria: "penteado",
+    tipo: "tendência",
+    estrelas: 4,
+    data: "2026-01-16",
+    resumo: "A Elle reúne nove penteados de formatura pensados para durar da colação até a pista. Entram efeito molhado com risca lateral funda, coque baixo, rabo polido, ondas Old Hollywood e rabo com franja esculpida. Completam a lista nagô com volume, coque alto desfeito, nagô terminando em coque baixo e semipreso com laço de cetim ou veludo.",
+    adaptacao: "Dezembro e janeiro concentram formaturas no Brasil. No calor, rabo polido e nagô com coque são os que menos desmontam.",
+    origem: "BR"
+  },
+  {
+    id: "p6",
+    title: "Beleza da noiva 2026: 13 tendências de maquiagem e penteado",
+    tituloPt: "Beleza da noiva: coque banana, nó torcido e ondas anos 40",
+    url: "https://www.constancezahn.com/beleza-da-noiva-2025-10-tendencias-de-maquiagem-e-penteado/",
+    imageUrl: "https://www.constancezahn.com/wp-content/uploads/2025/12/destaque-materia-constance-zahn-tendencias-beleza-noiva.jpg",
+    fonte: "Constance Zahn",
+    editoria: "penteado",
+    tipo: "tendência",
+    estrelas: 4,
+    data: "2026-10-02",
+    resumo: "Editorial de noiva com cabelo assinado por profissionais brasileiros. Aparecem o coque com nó torcido e ponta solta, o coque banana esculpido e sua versão desfeita, o volume anos 60 e o coque à la Bardot com franjinha. Para quem prefere solto, as ondas polidas anos 40 com risca lateral.",
+    adaptacao: "Referência nacional de noivas. O coque banana esculpido pede base firme e preparo do fio para resistir à umidade do litoral.",
+    origem: "BR"
+  },
+  {
+    id: "p7",
+    title: "\"Have you done something jolly with your hair?\": the Eugène Waver magazine",
+    tituloPt: "Eugène Waver: a revista que registrou o permanente dos anos 1920",
+    url: "https://www.vam.ac.uk/blog/museum-life/have-you-done-something-jolly-with-your-hair-the-eugene-waver-magazine-in-the-national-art-librarys-trade-literature-collection",
+    imageUrl: "https://www.vam.ac.uk/blog/wp-content/uploads/2016/02/Eugene-competition_57465ab585dfa3ab6903bab40e4252c7.jpg",
+    fonte: "V&A Museum",
+    editoria: "penteado",
+    tipo: "história",
+    estrelas: 3,
+    data: "2016-02-17",
+    resumo: "O blog do museu V&A apresenta a Eugène Waver, revista profissional de cabeleireiros publicada pela Eugene Ltd, de Londres, guardada em 19 volumes de 1928 a 1947. Ela mostra como o permanente do método Eugène exigia ao menos 24 sachês de vapor, bobs próprios e secador elétrico, num momento em que as mulheres trocavam o cabelo longo pelo bob ondulado. Na guerra a revista encolheu por falta de papel, e a fábrica passou a produzir peças para aviões.",
+    adaptacao: "Curiosidade histórica. Ajuda a explicar por que a onda marcada sempre dependeu de técnica e preparo.",
+    origem: "Reino Unido"
+  },
+  {
+    id: "k1",
+    title: "Will Pantone Make A Splash With Its 2027 Color Of The Year?",
+    tituloPt: "Aqua Splash, cor Pantone de 2027, chega ao cabelo em doses pequenas",
+    url: "https://creativeheadmag.com/industry-news/will-pantone-make-a-splash-with-its-2027-color-of-the-year",
+    imageUrl: "https://creativeheadmag.com/wp-content/uploads/2026/12/Untitled-13-October-2026-at-13.36.50-4-1.png",
+    fonte: "Creative Head",
+    editoria: "cor",
+    tipo: "curiosidade",
+    estrelas: 3,
+    data: "2026-12-02",
+    resumo: "A Pantone escolheu o Aqua Splash, um azul esverdeado, como cor de 2027, e a revista profissional britânica ouviu coloristas sobre o uso no cabelo. A sugestão é aplicar de forma pontual: véu aqua sobre loiro, gloss gelado, mechas pastel ou contraste com bases neutras quentes. Os profissionais veem o tom como contraponto aos beges e marrons das últimas temporadas.",
+    adaptacao: "No verão o cloro já esverdeia o loiro sem querer. Aqua no cabelo, aqui, pede cuidado redobrado com piscina e mar, e não é cor para todo mundo.",
+    origem: "Reino Unido"
+  },
+  {
+    id: "k2",
+    title: "Cherry cola é o tom que vai dominar os cabelos em 2027?",
+    tituloPt: "Cherry cola: o castanho com reflexo cereja que aposta em 2027",
+    url: "https://stealthelook.com.br/cherry-cola-e-o-tom-que-vai-dominar-os-cabelos-em-2027/",
+    imageUrl: "https://static.stealthelook.com.br/wp-content/uploads/2026/11/cherry-cola-cabelo-tendencia-2027-788x1024.png",
+    fonte: "Steal the Look",
+    editoria: "cor",
+    tipo: "tendência",
+    estrelas: 5,
+    data: "2026-11-19",
+    resumo: "O cherry cola une base castanha média ou escura com reflexos vermelhos, acaju e um toque violeta: parece castanho dentro de casa e mostra a cereja no sol. Em castanho natural, muitas vezes dispensa descoloração; cabelo preto já tingido pode precisar clarear, e loiro precisa de pré-pigmentação. Como o vermelho desbota rápido, a matéria indica shampoo sem sulfato, máscara para cabelo colorido e gloss tonalizante a cada 15 dias.",
+    adaptacao: "Porta de entrada para o ruivo, que é foco da Luci. No verão o reflexo desbota mais rápido com sol e mar; a manutenção precisa ser combinada antes.",
+    origem: "BR"
+  },
+  {
+    id: "k3",
+    title: "Winter 2027's Biggest Hair Color Trends Are All About Dimension",
+    tituloPt: "Maple brunette e cranberry velvet: as cores de dimensão da temporada",
+    url: "https://www.bustle.com/beauty/winter-2027-hair-color-trends",
+    imageUrl: "https://imgix.bustle.com/uploads/image/2026/11/11/89edf12a/newsidebyside_template001.jpeg?w=1200&h=630&fit=crop&crop=focalpoint&fm=jpg&fp-x=0.4986&fp-y=0.4939",
+    fonte: "Bustle",
+    editoria: "cor",
+    tipo: "tendência",
+    estrelas: 3,
+    data: "2026-11-11",
+    resumo: "A revista americana lista oito cores com foco em dimensão: maple brunette, um castanho com luzes âmbar; muted red em tons de pêssego e damasco; buttery blonde; cranberry velvet, vermelho frutado com fundo violeta que desbota rápido e pede retoque frequente; mink bronde; dusty rose; glossed espresso; e pearl blonde.",
+    adaptacao: "Tendência de inverno no hemisfério norte. O maple brunette é praticamente um moreno iluminado e funciona bem aqui; o cranberry velvet desbota ainda mais rápido com sol e mar.",
+    origem: "EUA"
+  },
+  {
+    id: "k4",
+    title: "Copper Hair: How to Find Your Shade & Keep It Vibrant This Fall",
+    tituloPt: "Ruivo acobreado: como escolher o tom e fazer durar",
+    url: "https://us.davines.com/blogs/news/copper-hair",
+    imageUrl: "https://us.davines.com/cdn/shop/articles/copper_shopify_600x.jpg?v=1788194779",
+    fonte: "Davines",
+    editoria: "cor",
+    tipo: "dica",
+    estrelas: 5,
+    data: "2026-08-31",
+    resumo: "O guia da Davines divide o acobreado em claro, médio e escuro e associa cada faixa ao subtom da pele. A marca avisa que o cobre pode perder intensidade em cerca de 4 semanas e recomenda lavar de 2 a 3 vezes por semana com água fria, evitar shampoo antirresíduo, cloro e UV, e retocar a cada 6 a 8 semanas. Também desaconselha tinta de caixa pelo risco de resultado manchado.",
+    adaptacao: "O conteúdo técnico vale integralmente para o verão brasileiro. A linha Alchemic Copper não tem venda confirmada no Brasil e não deve ser indicada como produto.",
+    origem: "Itália"
+  },
+  {
+    id: "k5",
+    title: "Vitamino Color Spectrum: nova era da proteção da cor",
+    tituloPt: "Vitamino Color Spectrum: proteção da cor no dia da coloração",
+    url: "https://negociosdebeleza.beautyfair.com.br/cabelo-e-gestao/vitamino-color-spectrum-blindagem-cor/",
+    imageUrl: "https://negociosdebeleza.beautyfair.com.br/wp-content/uploads/2025/04/SITE-NdeB-2-4.jpg",
+    fonte: "Beauty Fair",
+    editoria: "cor",
+    tipo: "produto",
+    estrelas: 4,
+    data: "2026-03-05",
+    resumo: "A linha Vitamino Color Spectrum, da L'Oréal Professionnel, tem quatro produtos com ácido ferúlico e ácido cítrico e promete manter a cor vibrante por até 100 dias, preservando brilho, tom e contraste. No salão existe o protocolo Spectrum Blindagem da Cor, aplicado no mesmo dia da coloração. A matéria cita dado da marca segundo o qual três em cada quatro brasileiras colorem o cabelo.",
+    adaptacao: "Marca prioritária e linha profissional distribuída no Brasil. Bom complemento de ticket na temporada de sol; os números são da própria marca.",
+    origem: "BR"
+  }
+];
+const pautas = [
+ {
+  "id": "pa1",
+  "editoria": "corte",
+  "servico": "Corte na tesoura",
+  "publico": "Mulheres maduras e de meia-idade",
+  "pilar": "Corte é decisão",
+  "img": "c5",
+  "fontes": [
+   "c5",
+   "c7"
+  ],
+  "tema": "Cabelo afinou depois dos 40? O corte resolve antes do produto",
+  "porque": "Puxa o carro-chefe (corte na tesoura) e fala com a base de clientes maduras. Tem dado científico citável e espaço para a Luci defender que cortar é decisão, não perda.",
+  "slides": [
+   {
+    "t": "Seu cabelo afinou depois dos 40? Antes de trocar de shampoo, troque o corte.",
+    "arte": "Close de ponta de cabelo fino contra fundo creme; título em Inter 600 burgundy, tesoura discreta no canto."
+   },
+   {
+    "t": "Não é impressão. Estudo no British Journal of Dermatology mostra que o fio do topo engrossa até uns 40, 45 anos e depois afina.",
+    "arte": "Fundo café, número 40 grande em Pinyon Script creme, texto em Inter."
+   },
+   {
+    "t": "Fio mais fino pede ponta mais cheia. Base reta, sem desbaste, faz o comprimento parecer mais denso.",
+    "arte": "Foto de bancada: Luci alinhando a base com tesoura, luz natural da janela."
+   },
+   {
+    "t": "Altura do ombro ou da clavícula é o ponto de equilíbrio: tem volume, prende no calor e aceita escova ou secagem natural.",
+    "arte": "Ilustração em linha musgo marcando ombro e clavícula sobre silhueta."
+   },
+   {
+    "t": "Camada demais rouba o volume que sobrou. Quando entra, é por dentro, sem aparecer.",
+    "arte": "Comparativo lado a lado em desenho: camada aparente versus camada interna."
+   },
+   {
+    "t": "Usa óculos? Leve no dia do corte. Franja e camadas do rosto precisam assentar certinho sobre a haste.",
+    "arte": "Detalhe de óculos apoiados sobre franja leve, fundo cinza claro."
+   },
+   {
+    "t": "Na minha cadeira, prefiro tirar alguns centímetros a manter um comprimento que o fio já não sustenta.",
+    "arte": "Retrato da Luci de perfil, vista do porto ao fundo, frase em La Belle Aurore."
+   },
+   {
+    "t": "Quer saber qual altura funciona no seu fio? Me chama no WhatsApp e a gente conversa antes da tesoura.",
+    "arte": "Fundo burgundy, CTA em creme, ícone de chave pequeno."
+   }
+  ],
+  "legenda": "Com o tempo o fio afina, principalmente no topo da cabeça. Não é descuido, é biologia. O comprimento que antes tinha corpo passa a pesar e abrir nas pontas, e muita gente tenta resolver só com produto. Produto ajuda, mas quem devolve a sensação de cabelo cheio é o corte: base reta, pouca camada aparente e a altura certa para o seu fio. Eu prefiro tirar alguns centímetros e entregar um cabelo que parece denso do que manter um comprimento que não se sustenta. Cada fio tem um ponto de equilíbrio, e é isso que eu procuro quando corto. Se você sente que o seu cabelo mudou, salva este post e me chama no WhatsApp para a gente conversar antes de qualquer decisão.",
+  "hashtags": "#cortenatesoura #cabelofino #cortedecabelofeminino #cabelomaduro #cortenoombro #cabelo40mais #cabeleireiraitajai #salaoitajai #itajai #balneariocamboriu #valedoitajai"
+ },
+ {
+  "id": "pa2",
+  "editoria": "corte",
+  "servico": "Corte na tesoura",
+  "publico": "Mulheres que querem manter comprimento com leveza",
+  "pilar": "Conversa de cadeira",
+  "img": "c2",
+  "fontes": [
+   "c2",
+   "c1"
+  ],
+  "tema": "Camadas invisíveis: o corte de 2027 trabalha por dentro",
+  "porque": "Tendência nova e técnica, que valoriza o domínio da tesoura. Fala com quem não quer perder comprimento e ainda tem gancho local: menos degrau aparente arma menos com a umidade.",
+  "slides": [
+   {
+    "t": "Um dos cortes de 2027 que mais me interessa é justamente o que não aparece.",
+    "arte": "Fundo creme, título grande em Inter 600; sobreposição sutil de Pinyon Script com a palavra invisível."
+   },
+   {
+    "t": "Camada invisível: comprimentos escalonados por dentro, que tiram peso e dão movimento sem marcar degrau.",
+    "arte": "Diagrama em linhas musgo mostrando mechas internas mais curtas sob o comprimento."
+   },
+   {
+    "t": "De fora, o cabelo parece inteiro. Quando mexe, ele se move. Essa é a diferença para o repicado.",
+    "arte": "Vídeo curto em loop ou foto com cabelo em movimento, fundo neutro."
+   },
+   {
+    "t": "Serve para quem quer manter comprimento e está cansada de cabelo pesado, sem forma, que só fica bom preso.",
+    "arte": "Foto de costas, cabelo longo solto, luz lateral."
+   },
+   {
+    "t": "Em Itajaí tem um bônus: menos degrau aparente, menos volume armando com umidade e maresia.",
+    "arte": "Foto do porto de Itajaí desfocada ao fundo com texto em creme."
+   },
+   {
+    "t": "Cabeleireiros lá fora também apontam o midi na clavícula, com camadas internas sutis para a ponta não afinar.",
+    "arte": "Silhueta com marcação na clavícula, paleta burgundy e creme."
+   },
+   {
+    "t": "Gosto dessa tendência porque é técnica, não foto. Mas não serve para todo fio: no muito fino, base reta resolve melhor.",
+    "arte": "Retrato da Luci com tesoura na mão, olhar para a câmera, fundo café."
+   },
+   {
+    "t": "Salva para mostrar na hora do corte. E se quiser avaliar o seu, me chama no WhatsApp.",
+    "arte": "Fundo burgundy, CTA em creme, ícone de salvar."
+   }
+  ],
+  "legenda": "Camada invisível é uma das técnicas que eu mais gosto de usar em 2027, porque ela não depende de foto bonita: depende de técnica. São comprimentos escalonados por dentro, que tiram peso e devolvem movimento sem aquele degrau marcado do repicado. De fora, o cabelo parece inteiro. Quando você mexe, ele se move. Aqui em Itajaí tem uma vantagem a mais: menos degrau aparente significa menos volume armando com a umidade. Mas eu sou sincera: não é para todo cabelo. Em fio muito fino, às vezes a base reta entrega mais densidade, e eu vou te dizer isso na cadeira. Salva este post para mostrar no dia do corte e me chama no WhatsApp se quiser avaliar o seu.",
+  "hashtags": "#cortenatesoura #camadasinvisiveis #cortedecabelo2027 #cabelolongo #cortefeminino #tendenciacabelo #cabeleireiraitajai #itajai #balneariocamboriu #valedoitajai"
+ },
+ {
+  "id": "pa3",
+  "editoria": "penteado",
+  "servico": "Penteado",
+  "publico": "Mães de noivas e madrinhas",
+  "pilar": "Novo pilar sugerido: Dia do sim",
+  "img": "p3",
+  "fontes": [
+   "p3",
+   "p2"
+  ],
+  "tema": "Mãe da noiva: o penteado começa pelo decote",
+  "porque": "Penteado é a especialidade e dezembro abre a temporada de casamento. A mãe da noiva junta o serviço de penteado com o público maduro que já é base do studio.",
+  "slides": [
+   {
+    "t": "Mãe da noiva: o penteado não começa no cabelo. Começa no decote.",
+    "arte": "Foto de detalhe de decote e nuca com coque baixo, fundo creme."
+   },
+   {
+    "t": "Vestido fechado no pescoço pede cabelo preso. A linha fica limpa e o rosto aparece.",
+    "arte": "Ilustração em linha de gola alta com coque baixo, traço burgundy."
+   },
+   {
+    "t": "Decote de um ombro só: o volume vai para o lado que ficou vazio.",
+    "arte": "Ilustração de decote assimétrico com cabelo caindo do lado oposto."
+   },
+   {
+    "t": "Rosto redondo ganha com altura no topo. Testa larga pede volume arredondado, sem topo alto.",
+    "arte": "Dois perfis lado a lado em linha musgo, legenda curta em Inter."
+   },
+   {
+    "t": "Cabelo curto também tem penteado: textura polida e um topete discreto mudam tudo.",
+    "arte": "Foto de cabelo curto finalizado com brilho, luz suave."
+   },
+   {
+    "t": "Cabelo médio: semipreso ou coque baixo com risca lateral. Elegante e aguenta a festa inteira.",
+    "arte": "Foto de coque baixo com risca lateral, vista de três quartos."
+   },
+   {
+    "t": "Teste de penteado não é luxo. Leve o brinco e a foto do vestido.",
+    "arte": "Flat lay na bancada: brinco, foto do vestido impressa, grampos."
+   },
+   {
+    "t": "Na minha cadeira, a mãe da noiva recebe o mesmo cuidado da noiva. Ela também vai estar em todas as fotos.",
+    "arte": "Retrato da Luci finalizando um penteado, fundo café, frase em La Belle Aurore."
+   },
+   {
+    "t": "Casamento na família nesta temporada? Me chama no WhatsApp para marcar o teste.",
+    "arte": "Fundo burgundy, CTA em creme, símbolo de chave."
+   }
+  ],
+  "legenda": "Quando o assunto é casamento, quase toda a atenção vai para a noiva. Mas a mãe da noiva também passa o dia inteiro diante da câmera, abraçando todo mundo e aparecendo nas fotos que ficam para a família. Por isso eu começo o penteado dela pelo vestido: decote fechado pede cabelo preso, decote de um ombro leva o volume para o outro lado, e o formato do rosto define onde a altura entra. O teste é a hora de acertar tudo com calma, levando o brinco e a foto do vestido. Na minha cadeira, ela recebe o mesmo cuidado da noiva. Tem casamento na família nesta temporada? Me chama no WhatsApp para marcar o teste.",
+  "hashtags": "#penteadomaedanoiva #maedanoiva #penteadocasamento #penteadoparafesta #coquebaixo #casamentoitajai #noivasitajai #casamentobalneariocamboriu #itajai #valedoitajai"
+ },
+ {
+  "id": "pa4",
+  "editoria": "penteado",
+  "servico": "Penteado",
+  "publico": "Convidadas de Réveillon e casamentos ao ar livre",
+  "pilar": "Conversa de cadeira",
+  "img": "p4",
+  "fontes": [
+   "p4",
+   "p2"
+  ],
+  "tema": "Festa no litoral: o penteado que aceita vento e maresia",
+  "porque": "Cabe no momento (Réveillon, casamento pé na areia) e no território: Itajaí e Balneário Camboriú. Dá espaço para a Luci explicar a técnica por trás da durabilidade.",
+  "slides": [
+   {
+    "t": "Réveillon na praia com cabelo bonito à meia-noite? Dá, se o penteado for pensado para a maresia.",
+    "arte": "Foto do mar ao entardecer em Balneário Camboriú, texto em creme sobre faixa burgundy."
+   },
+   {
+    "t": "O fio absorve umidade e incha. Por isso escova lisa em beira de praia dura pouco.",
+    "arte": "Ilustração simples de fio seco e fio inchado, traço café."
+   },
+   {
+    "t": "Coque baixo solto: aceita vento, deixa a nuca livre e fica melhor com o passar da noite.",
+    "arte": "Foto de coque baixo com fios soltos, luz dourada."
+   },
+   {
+    "t": "Trança lateral frouxa e semipreso com piranha seguram o cabelo sem exigir alinhamento perfeito.",
+    "arte": "Duas fotos lado a lado, trança e semipreso, fundo creme."
+   },
+   {
+    "t": "Cacheada? Assuma a textura. A maresia mexe na definição, mas não estraga o visual.",
+    "arte": "Foto de cachos naturais ao vento, vista de costas."
+   },
+   {
+    "t": "Fixação flexível e antifrizz no lugar de spray pesado. Penteado duro em dia úmido quebra.",
+    "arte": "Flat lay de grampos, piranha e borrifador, sem marca aparente."
+   },
+   {
+    "t": "Cuidado com o apertado demais: tração frequente pode causar queda. Acessório firme, sem machucar.",
+    "arte": "Detalhe de laço de cetim prendendo rabo baixo."
+   },
+   {
+    "t": "Eu prefiro um penteado que respira e chega inteiro ao fim da festa a um impecável que desmonta na primeira hora.",
+    "arte": "Retrato da Luci com vista do porto ao fundo, frase em La Belle Aurore."
+   },
+   {
+    "t": "Vai ter festa no fim do ano? Me chama no WhatsApp para reservar seu horário de penteado.",
+    "arte": "Fundo burgundy, CTA em creme, ícone de chave."
+   }
+  ],
+  "legenda": "Quem mora no litoral sabe: escova lisa e beira de praia não combinam. O fio absorve a umidade do ar, incha e o penteado perde a forma. A saída não é encher de spray. É escolher um penteado que aceita o vento: coque baixo solto, trança frouxa, semipreso com piranha, rabo baixo com laço. Para quem é cacheada, assumir a textura costuma dar o resultado mais bonito da noite. E um cuidado que eu sempre reforço: penteado apertado demais, repetido com frequência, machuca o couro cabeludo e pode causar queda. Eu prefiro um penteado que respira e chega inteiro ao fim da festa. Vai ter Réveillon ou casamento na praia? Me chama no WhatsApp para reservar seu horário.",
+  "hashtags": "#penteadodepraia #penteadoreveillon #penteadoparafesta #coquebaixo #casamentonapraia #cabeleireiraitajai #reveillonbalneariocamboriu #itajai #balneariocamboriu #valedoitajai"
+ },
+ {
+  "id": "pa5",
+  "editoria": "cor",
+  "servico": "Coloração (ruivos)",
+  "publico": "Mulheres que buscam transformação de cor",
+  "pilar": "Novo pilar sugerido: Cor com verdade",
+  "img": "k4",
+  "fontes": [
+   "k4",
+   "k2"
+  ],
+  "tema": "Ruivo no verão: o cobre dura se você souber cuidar",
+  "porque": "Puxa o serviço de ruivos, cereja do bolo da cor. Começo do verão é o momento de alinhar expectativa de manutenção, e o cherry cola funciona como porta de entrada para quem tem medo de mudar.",
+  "slides": [
+   {
+    "t": "Ruivo é a cor que mais desbota. No verão, desbota mais rápido. Dá para segurar.",
+    "arte": "Close de mecha acobreada contra a luz, fundo creme."
+   },
+   {
+    "t": "O cobre pode perder intensidade em cerca de 4 semanas. Retoque a cada 6 a 8 semanas mantém a cor viva.",
+    "arte": "Linha do tempo simples em musgo marcando semanas 4 e 8."
+   },
+   {
+    "t": "Escolha pelo subtom: cobre claro, médio ou escuro, puxado para vinho e cereja. Cada pele pede um.",
+    "arte": "Cartela de três mechas lado a lado, fotografada na bancada."
+   },
+   {
+    "t": "Quer começar devagar? O cherry cola é castanho dentro de casa e cereja no sol. Em castanho natural, muitas vezes sem descolorir.",
+    "arte": "Foto de cabelo castanho com reflexo vermelho sob sol da janela."
+   },
+   {
+    "t": "Lave de 2 a 3 vezes por semana, com água fria ou morna. Água quente acelera o desbotamento.",
+    "arte": "Ícone de gota em burgundy, texto em Inter sobre creme."
+   },
+   {
+    "t": "Sol, cloro e mar são os maiores inimigos. Chapéu, protetor capilar e enxágue com água doce depois da praia.",
+    "arte": "Foto de chapéu de palha sobre cabelo acobreado, mar ao fundo."
+   },
+   {
+    "t": "Shampoo sem sulfato e máscara para cabelo colorido. Antirresíduo fica longe da semana da cor.",
+    "arte": "Flat lay neutro de frascos sem marca visível."
+   },
+   {
+    "t": "Eu não vendo ruivo como cor fácil. É compromisso. Mas quando a cliente entende a manutenção, é a cor que mais transforma.",
+    "arte": "Retrato da Luci aplicando cor, fundo café, frase em La Belle Aurore."
+   },
+   {
+    "t": "Pensando em ruivo neste verão? Salva o post e me chama no WhatsApp para uma avaliação.",
+    "arte": "Fundo burgundy, CTA em creme, ícone de salvar."
+   }
+  ],
+  "legenda": "Ruivo é uma das cores que eu mais gosto de fazer, e justamente por isso eu prefiro ser honesta: é a cor que mais desbota, e no verão o sol, o cloro e o mar aceleram tudo. O cobre pode perder intensidade em cerca de quatro semanas, então retoque entre seis e oito semanas faz parte do combinado. Em casa, lave com água fria ou morna, use shampoo sem sulfato e máscara para cabelo colorido, e enxágue com água doce depois da praia. Para quem quer começar devagar, o cherry cola é um caminho: parece castanho dentro de casa e mostra o vermelho no sol. Pensando em mudar neste verão? Salva o post e me chama no WhatsApp para uma avaliação.",
+  "hashtags": "#cabeloruivo #ruivoacobreado #cherrycola #coloracaoprofissional #cuidadoscomacor #colorista #cabeleireiraitajai #itajai #balneariocamboriu #valedoitajai"
+ }
+];
+const reservas = [{"tema": "Chanel: seis versões, um critério (rosto, fio e manutenção)", "editoria": "corte", "fontes": ["c6", "c4"], "linha": "Corte na tesoura para mulheres maduras, pilar Corte é decisão, usando o guia de chanel da Elle Brasil e os curtos de verão da Loucas por Beleza."}, {"tema": "Formatura: o penteado que aguenta da colação à pista", "editoria": "penteado", "fontes": ["p5", "p2"], "linha": "Penteado para formandas e debutantes, pilar Dia do sim, com rabo polido, nagô com coque e semipreso com fixação flexível para o calor."}];
+
+const ED = {corte:{nome:"Cortes",lead:"O corte que sustenta o cabelo sozinho",sub:"Tendências de 2027, cabelo fino na maturidade, cortes depois dos 60 e o curto que fideliza."},
+            penteado:{nome:"Penteados",lead:"Temporada de casamento, formatura e Réveillon",sub:"Desfiles de noiva 2027, mãe da noiva, formatura e penteados que aguentam calor, vento e umidade."},
+            cor:{nome:"Cor e Química",lead:"Ruivos, castanhos e proteção da cor no verão",sub:"Cherry cola, maple brunette, cobre que dura e a cor Pantone de 2027 vista por coloristas."}};
+const byId = Object.fromEntries(materias.map(m => [m.id, m]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtData = d => { if(!d) return "sem data"; const [y,m,dd] = d.split("-"); const meses=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"]; return `${+dd} ${meses[+m-1]} ${y}`; };
+const stars = n => "<span class='stars' aria-label='" + n + " de 5'>" + "★".repeat(n) + "<span class='off'>" + "★".repeat(5-n) + "</span></span>";
+
+function coverHTML(m, label){
+  return `<div class="cover ${esc(m.editoria)}"><span class="ctag">${esc(label || m.tipo)}</span><span class="ctitle">${esc(m.tituloPt || m.tema)}</span><span class="cscript">Ribeira</span></div>`;
+}
+function mediaHTML(m, label){
+  if(!m.imageUrl) return coverHTML(m, label);
+  return `<img src="${esc(m.imageUrl)}" alt="${esc("Imagem da matéria: " + m.tituloPt)}" referrerpolicy="no-referrer" loading="lazy" data-id="${esc(m.id)}" data-label="${esc(label || m.tipo)}">`;
+}
+function armFallbacks(root){
+  root.querySelectorAll("img[data-id]").forEach(img => {
+    const fail = () => { const m = byId[img.dataset.id]; if(!m || !img.parentNode) return; const box=document.createElement("div"); box.style.cssText="width:100%;height:100%"; box.innerHTML = coverHTML(m, img.dataset.label); img.replaceWith(box); };
+    img.addEventListener("error", fail, {once:true});
+    if(img.complete && img.naturalWidth === 0) fail();
+  });
+}
+
+// hero
+const heroIds = ["p3","c1","p6"];
+document.getElementById("collage").innerHTML = heroIds.map(id => `<div class="ph">${mediaHTML(byId[id])}</div>`).join("");
+
+// pautas
+document.getElementById("pgrid").innerHTML = pautas.map((p,i) => {
+  const m = byId[p.img];
+  const media = m.imageUrl ? mediaHTML(m, p.editoria) : coverHTML({editoria:p.editoria, tema:p.tema}, "Pauta " + (i+1));
+  return `<button class="pcard" data-pauta="${i}"><div class="media">${media}</div><div class="body"><span class="n">Pauta ${i+1} · ${esc(ED[p.editoria].nome)}</span><h3>${esc(p.tema)}</h3><div class="meta"><span>Pilar <b>${esc(p.pilar)}</b></span><span>Puxa <b>${esc(p.servico)}</b></span></div></div></button>`;
+}).join("");
+document.getElementById("reservas").innerHTML = "<b>Reservas:</b> " + reservas.map(r => esc(r.tema)).join(" &nbsp;/&nbsp; ");
+
+// editorias
+const featured = {corte:"c5", penteado:"p2", cor:"k4"};
+["corte","penteado","cor"].forEach((ed, idx) => {
+  const wrap = document.querySelector(`[data-ed="${ed}"]`);
+  const f = byId[featured[ed]];
+  const items = materias.filter(m => m.editoria === ed);
+  wrap.innerHTML = `
+   <div class="feature ${idx % 2 ? "rev" : ""}">
+     <div class="fmedia" data-open="${esc(f.id)}">${mediaHTML(f)}</div>
+     <div class="ftext"><div class="eyebrow">${esc(ED[ed].nome)} · ${items.length} matérias</div><h2>${esc(ED[ed].lead)}</h2><h3>${esc(f.tituloPt)}</h3><p>${esc(ED[ed].sub)}</p><button class="ulink" data-open="${esc(f.id)}">Ler a matéria em destaque</button></div>
+   </div>
+   <div class="grid">${items.map(m => `
+     <button class="card" data-open="${esc(m.id)}"><div class="media">${mediaHTML(m)}</div><span class="lbl">${esc(m.tipo)}</span><h4>${esc(m.tituloPt)}</h4>${stars(m.estrelas)}<span class="src">${esc(m.fonte)} · ${esc(m.origem)} · ${fmtData(m.data)}</span></button>`).join("")}
+   </div>`;
+});
+armFallbacks(document);
+
+// panel
+const panel = document.getElementById("panel"), scrim = document.getElementById("scrim"), pbody = document.getElementById("pbody"), peb = document.getElementById("peyebrow");
+let lastFocus = null;
+function openPanel(html, eyebrow){
+  lastFocus = document.activeElement;
+  peb.textContent = eyebrow; pbody.innerHTML = html; armFallbacks(pbody);
+  panel.classList.add("on"); scrim.classList.add("on"); panel.setAttribute("aria-hidden","false");
+  panel.scrollTop = 0; document.getElementById("pclose").focus();
+}
+function closePanel(){ panel.classList.remove("on"); scrim.classList.remove("on"); panel.setAttribute("aria-hidden","true"); if(lastFocus) lastFocus.focus(); }
+function openMateria(id){
+  const m = byId[id]; if(!m) return;
+  openPanel(`<div class="pmedia">${mediaHTML(m)}</div><span class="card"><span class="lbl">${esc(m.tipo)}</span></span>
+    <h2 id="ptitle">${esc(m.tituloPt)}</h2>${stars(m.estrelas)}
+    <p style="margin-top:8px">${esc(m.fonte)} · ${esc(m.origem)} · ${fmtData(m.data)}</p>
+    <h5>Resumo</h5><p>${esc(m.resumo)}</p>
+    <h5>Adaptação ao Brasil</h5><p class="adapt">${esc(m.adaptacao)}</p>
+    <h5>Título original</h5><p class="orig">${esc(m.title)}</p>
+    <p><a class="ulink" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">Abrir na fonte</a></p>`, ED[m.editoria].nome);
+}
+function openPauta(i){
+  const p = pautas[i];
+  const fontes = p.fontes.map(id => byId[id]).filter(Boolean);
+  openPanel(`<h2 id="ptitle">${esc(p.tema)}</h2>
+    <p>${esc(p.porque)}</p>
+    <p><b>Serviço:</b> ${esc(p.servico)} &nbsp;·&nbsp; <b>Público:</b> ${esc(p.publico)} &nbsp;·&nbsp; <b>Pilar:</b> ${esc(p.pilar)}</p>
+    <h5>Slides e direção de arte</h5><ol class="slides">${p.slides.map(s => `<li>${esc(s.t)}<span class="arte">Arte: ${esc(s.arte)}</span></li>`).join("")}</ol>
+    <h5>Legenda</h5><p style="color:var(--ink)">${esc(p.legenda)}</p>
+    <h5>Hashtags</h5><p class="tags">${esc(p.hashtags)}</p>
+    <h5>Fontes</h5>${fontes.map(m => `<p><a class="ulink" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.fonte)}: ${esc(m.tituloPt)}</a></p>`).join("")}`, "Pauta " + (i+1) + " · " + ED[p.editoria].nome);
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if(o){ openMateria(o.dataset.open); return; }
+  const p = e.target.closest("[data-pauta]"); if(p){ openPauta(+p.dataset.pauta); }
+});
+document.getElementById("pclose").addEventListener("click", closePanel);
+scrim.addEventListener("click", closePanel);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && panel.classList.contains("on")) closePanel(); });
+</script>
 </body>
 </html>

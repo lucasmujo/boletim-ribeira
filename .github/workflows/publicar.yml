@@ -1,0 +1,51 @@
+name: Publicar Boletim Ribeira
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'   # segunda 9h (Brasilia)
+    - cron: '0 15 * * 1'   # segunda 12h, segunda tentativa
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar a edicao mais recente do Drive
+        env:
+          FOLDER_ID: 1sNmeYffTUC1ynDmbOHPIh5KOa7rEar3t
+        run: |
+          set -e
+          curl -sL "https://drive.google.com/embeddedfolderview?id=${FOLDER_ID}" -o /tmp/lista.html
+          python3 - <<'PY'
+          import re, sys, urllib.request
+          html = open('/tmp/lista.html', encoding='utf-8').read()
+          itens = re.findall(r'id="entry-([A-Za-z0-9_-]+)".*?class="flip-entry-title">([^<]+)<', html, re.S)
+          edicoes = sorted([(t.strip(), i) for i, t in itens if re.fullmatch(r'boletim-\d{4}-\d{2}-\d{2}\.html', t.strip())])
+          if not edicoes:
+              sys.exit('Nenhuma edicao encontrada na pasta do Drive')
+          nome, fid = edicoes[-1]
+          print('Edicao mais recente:', nome)
+          url = f'https://drive.usercontent.google.com/download?id={fid}&export=download'
+          dados = urllib.request.urlopen(url).read().decode('utf-8')
+          if not dados.lstrip().lower().startswith('<!doctype html'):
+              sys.exit('O arquivo baixado nao e um HTML valido')
+          open('index.html', 'w', encoding='utf-8').write(dados)
+          open('/tmp/nome.txt', 'w').write(nome)
+          PY
+
+      - name: Publicar se mudou
+        run: |
+          git config user.name "Boletim Ribeira Bot"
+          git config user.email "designlucasmujo@gmail.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "Sem mudancas, nada a publicar."
+          else
+            git commit -m "Publica $(cat /tmp/nome.txt)"
+            git push
+          fi

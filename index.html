@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boletim Ribeira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbria, editorial, acolhedora
+   IDEA: capa de boletim impresso de salão
+   PICTURE: nome grande sobre faixa burgundy
+   COLOUR and TYPE: burgundy, creme, café; Pinyon Script + Inter
+   LAYOUT: uma coluna, capa e um aviso de teste */
+:root{color-scheme:light dark;--bg:light-dark(#f4ede2,#1c1412);--ink:light-dark(#2b1d17,#f4ede2);--wine:#5e1a24;--moss:#4a5a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cover{background:var(--wine);color:#f4ede2;padding:clamp(40px,8vw,96px) max(5vw,16px)}
+.cover h1{font:400 clamp(52px,11vw,120px)/1 "Pinyon Script",cursive;margin:0}
+.cover p{margin:16px 0 0;max-width:60ch;opacity:.9}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px}
+.box{border-left:4px solid var(--moss);padding:12px 18px;background:light-dark(#ebe1d1,#2a1f1b)}
+h2{font-size:24px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<section class="cover">
+  <h1>Boletim Ribeira</h1>
+  <p>Penteados, cortes e coloração. Toda segunda, as pautas da semana do Luci Ribeira Hair Studio.</p>
+</section>
+<section class="band">
+  <div class="box">
+    <h2>Página de teste</h2>
+    <p>Publicação automática Drive → GitHub funcionando. A primeira edição entra aqui em breve.</p>
+  </div>
+</section>
+</body>
+</html>

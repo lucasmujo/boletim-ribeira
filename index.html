@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-/* Referência visual: portal editorial de previsão de tendências (branco, preto e cinzas, foto como protagonista) */
-:root{--wine:#111111;--wine2:#000000;--cream:#f3f3f1;--cream2:#e9e9e6;--card:#f3f3f1;--ink:#111111;--soft:#5a5a5a;--moss:#8a8a8a;--forest:#2b2b2b;--black:#0b0b0b;--line:#e4e4e1;--max:1440px}
+/* Referência visual: portal editorial de previsão de tendências, na identidade Luci Ribeira */
+:root{--wine:#5e1a24;--wine2:#4a131c;--cream:#f4ede2;--cream2:#ebe1d2;--card:#f1ece6;--ink:#2b1d17;--soft:#6b5a50;--moss:#6b7452;--forest:#2f3d2c;--black:#0b0b0b;--line:#e8dfd3;--max:1440px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -33,10 +33,10 @@ nav.menu a:hover{color:var(--wine)}
 .pill.ghost:hover{background:rgba(255,255,255,.12)}
 @media (max-width:980px){nav.menu{display:none}.hd-right .date{display:none}header.top .wrap{justify-content:space-between}}
 /* hero */
-.hero{background:#0f0f0f;color:#fff}
+.hero{background:var(--wine);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(48px,6vw,96px)}
 .collage{position:relative;aspect-ratio:1/0.92}
-.collage .ph{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#222}
+.collage .ph{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#4a131c}
 .collage .ph:nth-child(1){left:0;top:6%;width:54%;height:74%}
 .collage .ph:nth-child(2){right:4%;top:0;width:44%;height:52%}
 .collage .ph:nth-child(3){right:0;bottom:0;width:52%;height:48%;z-index:2}
@@ -81,7 +81,7 @@ h2.sec{font-weight:600;font-size:clamp(34px,3.6vw,48px);line-height:1.1;letter-s
 @media (max-width:600px){.grid{grid-template-columns:1fr}}
 .card{cursor:pointer;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:12px}
 .card .media{aspect-ratio:4/3;border-radius:16px;overflow:hidden}
-.card .lbl{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#111;border:1px solid #111;border-radius:999px;padding:4px 10px;align-self:flex-start}
+.card .lbl{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);border:1px solid var(--wine);border-radius:999px;padding:4px 10px;align-self:flex-start}
 .card h4{font-size:18px;font-weight:600;line-height:1.32;margin:0}
 .card:hover h4{text-decoration:underline;text-underline-offset:4px}
 .stars{color:var(--wine);letter-spacing:2px;font-size:14px}
@@ -91,9 +91,9 @@ h2.sec{font-weight:600;font-size:clamp(34px,3.6vw,48px);line-height:1.1;letter-s
 .card:hover .media img,.pcard:hover .media img,.fmedia:hover img{transform:scale(1.03)}
 /* typographic cover */
 .cover{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2vw,26px);color:var(--cream)}
-.cover.corte{background:#1b1b1b}
-.cover.penteado{background:#3a3a3a}
-.cover.cor{background:#dcdcd8;color:#111}
+.cover.corte{background:#5e1a24}
+.cover.penteado{background:#2f3d2c}
+.cover.cor{background:#6b4a3a}
 .cover .ctag{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .cover .ctitle{font-weight:600;font-size:clamp(17px,1.5vw,22px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .cover .cscript{font:400 26px/1 "Pinyon Script",cursive;opacity:.55}
@@ -128,15 +128,15 @@ footer .row b{color:#f0f0f0;font-weight:500}
 <header class="top"><div class="wrap">
   <a class="brand" href="#topo">Boletim Ribeira</a>
   <nav class="menu"><a href="#cortes">Cortes</a><a href="#penteados">Penteados</a><a href="#cor">Cor e Química</a><a href="#pautas">Pautas da Semana</a></nav>
-  <div class="hd-right"><span class="date">Edição 01 · 7 dez 2026</span><a class="pill dark" href="#pautas">Ver pautas</a></div>
+  <div class="hd-right"><span class="date">Edição 02 · 7 dez 2026</span><a class="pill dark" href="#pautas">Ver pautas</a></div>
 </div></header>
 
 <section class="hero" id="topo"><div class="wrap">
   <div class="collage" id="collage"></div>
   <div>
-    <span class="tag">Edição 01 · Semana de 7 de dezembro</span>
-    <h1>O corte de 2027 trabalha por dentro, e o penteado de verão aceita a maresia</h1>
-    <p class="lede">Camadas invisíveis, fio fino depois dos 40, mãe da noiva e ruivo que dura no sol. Vinte matérias da semana e cinco pautas prontas para o @ribeiraluci.</p>
+    <span class="tag">Edição 02 · Semana de 7 de dezembro</span>
+    <h1>Depois dos 50, o corte começa no pescoço, e a noiva de cabelo curto tem penteado</h1>
+    <p class="lede">Franja em qualquer idade, teste de penteado, grisalho integrado e proteção de verão. Vinte matérias da semana e cinco pautas prontas para o @ribeiraluci.</p>
     <div class="btns"><a class="pill light" href="#pautas">Pautas da semana</a><a class="pill ghost" href="#cortes">Ler cortes</a></div>
   </div>
 </div></section>
@@ -153,7 +153,7 @@ footer .row b{color:#f0f0f0;font-weight:500}
 
 <footer><div class="wrap">
   <p class="giant">Boletim Ribeira</p>
-  <div class="row"><span>Edição <b>nº 01</b></span><span>Publicada em <b>7 de dezembro de 2026</b></span><span>Fontes lidas <b>32</b></span><span>Próximo rodízio de fontes <b>04/01/2027</b></span><span>Luci Ribeira Hair Studio · Itajaí SC</span></div>
+  <div class="row"><span>Edição <b>nº 02</b></span><span>Publicada em <b>7 de dezembro de 2026</b></span><span>Fontes lidas <b>34</b></span><span>Próximo rodízio de fontes <b>04/01/2027</b></span><span>Luci Ribeira Hair Studio · Itajaí SC</span></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -166,303 +166,303 @@ footer .row b{color:#f0f0f0;font-weight:500}
 const materias = [
   {
     id: "c1",
-    title: "The Haircut Trends of Winter 2027, According to Stylists",
-    tituloPt: "Os cortes de 2027 segundo cabeleireiros americanos",
-    url: "https://www.marieclaire.com/beauty/hair/haircut-trends-winter-2027/",
-    imageUrl: "https://cdn.mos.cms.futurecdn.net/26ZnptSmnWmq7dhvFyeeXP-1920-80.jpg",
-    fonte: "Marie Claire (EUA)",
+    title: "Franja em qualquer idade: 6 inspirações abraçadas por mulheres 50+ para renovar o visual",
+    tituloPt: "Franja depois dos 50: seis formatos e para quem cada um serve",
+    url: "https://elle.com.br/beleza/como-usar-franja-em-qualquer-idade",
+    imageUrl: "https://images.elle.com.br/2026/12/franja-em-qualquer-idade-2.png",
+    fonte: "Elle Brasil",
     editoria: "corte",
     tipo: "tendência",
-    estrelas: 4,
-    data: "2026-12-01",
-    resumo: "Três cabeleireiros americanos comentam oito cortes para a próxima temporada. As camadas de volume começam na altura da maçã do rosto ou do queixo e mantêm as pontas cheias. O midi esculpido para na clavícula, com perímetro limpo e camadas internas discretas para as pontas não afinarem. O bob arredondado fica na mandíbula, com pontas biseladas para dentro. O shag suave não pode ter camadas curtas demais, senão o desenho fica triangular. O power bob mantém perímetro reto, com risca ao meio ou lateral profunda.",
-    adaptacao: "Lá é inverno. Aqui, o midi na clavícula e o bob na mandíbula funcionam bem no verão porque permitem prender o cabelo. O shag pede cuidado com a umidade de Itajaí, que abre volume nas camadas mais curtas.",
-    origem: "EUA"
+    estrelas: 5,
+    data: "2026-12-05",
+    resumo: "A matéria defende que franja não tem idade e mostra seis formatos usados por mulheres acima dos 50. A baby bang, curtinha acima da sobrancelha, deixa a testa à mostra. A cortininha abre no meio e tem laterais mais longas que emolduram o rosto. O franjão começa na altura dos olhos ou da maçã do rosto e muda o visual sem tirar comprimento. Completam a lista a franja desfiada de pontas irregulares, a franja de lado em diagonal e a franja longa modelada na escova redonda, com referência aos anos 90.",
+    adaptacao: "Conversa direto com a base de clientes maduras da Luci. No verão de Itajaí, a cortininha e a franja de lado são as mais fáceis de levar, porque dá pra prender quando a umidade arma o fio.",
+    origem: "BR"
   },
   {
     id: "c2",
-    title: "8 cortes para dar volume aos cabelos finos e ralos",
-    tituloPt: "Camadas invisíveis e corte reto: como dar volume ao fio fino",
-    url: "https://stealthelook.com.br/8-cortes-para-dar-volume-aos-cabelos-finos-e-ralos/",
-    imageUrl: "https://static.stealthelook.com.br/wp-content/uploads/2025/03/long-bob-em-camadas-20250312222959.jpg",
-    fonte: "Steal the Look",
+    title: "Este conselho de um visagista pode mudar o corte de cabelo de mulheres com mais de 50 anos, algo que muitas vezes é ignorado no salão",
+    tituloPt: "Depois dos 50, o corte parte da mandíbula e do pescoço",
+    url: "https://www.correiobraziliense.com.br/cbradar/este-conselho-de-um-visagista-pode-mudar-o-corte-de-cabelo-de-mulheres-com-mais-de-50-anos-algo-que-muitas-vezes-e-ignorado-no-salao/",
+    imageUrl: "https://www.correiobraziliense.com.br/cbradar/wp-content/uploads/2026/03/Gemini_Generated_Image_l9ho4pl9ho4pl9ho-1.png",
+    fonte: "Correio Braziliense",
     editoria: "corte",
-    tipo: "dica",
+    tipo: "análise",
     estrelas: 5,
-    data: "2025-03-12",
-    resumo: "O guia reúne cortes para fio fino e ralo, queixa comum na maturidade. O corte reto, sem desbaste nem texturização, deixa as pontas mais grossas e o comprimento mais denso. As camadas internas, ou invisíveis, sustentam o comprimento sem afinar, enquanto as camadas visíveis tradicionais podem deixar o cabelo com aspecto mais ralo. O long bob em camadas e o bob com franja cortininha dão movimento que simula densidade. O pixie funciona, mas pede aparos frequentes.",
-    adaptacao: "Técnica que conversa com o clima de Itajaí: camada interna tira peso sem criar degraus aparentes, que armam com umidade e maresia.",
+    data: "2026-03-21",
+    resumo: "O texto defende que, depois dos 50, o corte deve ser pensado a partir da linha do maxilar e do pescoço, e não só do formato geral do rosto, porque é na parte de baixo da face que as mudanças aparecem. A recomendação é avaliar o comprimento do pescoço e a definição da mandíbula e usar desníveis leves para alongar. Camadas a partir da maçã do rosto ou franja leve levam o olhar para cima. Volume demais nas laterais alarga o rosto; volume de menos marca as linhas de expressão. Entre os erros comuns estão copiar corte de foto sem adaptar, manter o mesmo comprimento por hábito e desfiar demais as pontas do fio fino.",
+    adaptacao: "Matéria brasileira, sem adaptação de clima. A imagem da fonte é gerada por IA, então não serve de referência de corte; vale o raciocínio de visagismo.",
     origem: "BR"
   },
   {
     id: "c3",
-    title: "Cortes de cabelo feminino 2027: saiba o que é tendência",
-    tituloPt: "Soft bob, bixie e camadas longas: o panorama dos cortes de 2027",
-    url: "https://www.belezanaweb.com.br/loucas-por-beleza/cortes-de-cabelo-feminino-2027-saiba-o-que-e-tendencia/",
-    imageUrl: "https://cdn.gbmedia.com.br/blog/f_auto,q_auto:good/wordpress/prd/sites/1/2026/09/22095404/BLZ_loucas_2026_setembro_cortes_de_cabelo_feminino_2027.jpg",
-    fonte: "Loucas por Beleza",
+    title: "5 cortes que realçam a beleza madura com leveza e estilo",
+    tituloPt: "Cinco cortes para a mulher madura, vistos por quem é do salão",
+    url: "https://negociosdebeleza.beautyfair.com.br/cabelo-e-gestao/5-cortes-que-realcam-a-beleza-madura-com-leveza-e-estilo/",
+    imageUrl: "https://negociosdebeleza.beautyfair.com.br/wp-content/uploads/2025/07/cortes-para-beleza-madura.webp",
+    fonte: "Beauty Fair",
     editoria: "corte",
-    tipo: "tendência",
+    tipo: "análise",
     estrelas: 4,
-    data: "2026-09-22",
-    resumo: "O blog brasileiro organiza os cortes de 2027. O soft bob tem linhas suaves e acabamento menos rígido, e sua versão longa é o lob. O bixie é um híbrido de pixie e bob, um pouco mais longo que o pixie. As camadas longas, inspiradas no butterfly e no shaggy, dão leveza a quem quer manter o comprimento. As franjas curtas, micro ou volumosas, mudam o rosto sem mexer no resto do cabelo, mas pedem manutenção frequente.",
-    adaptacao: "Panorama brasileiro, já pensado para o verão. Bob e bixie secam rápido e liberam a nuca; franja curta no calor pede conversa antes de cortar.",
+    data: "2025-07-22",
+    resumo: "O portal da feira Beauty Fair, voltado a profissionais, reúne cinco cortes para a mulher madura, com texto atualizado em março de 2026. O long bob no ombro, com camadas suaves, levanta o rosto na linha do queixo. A franja cortina leva o olhar para os olhos e a maçã do rosto. O pixie moderno tem volume no topo e laterais suaves e pede leitura facial e orientação de manutenção. O chanel assimétrico alonga o pescoço, e as camadas longas distribuem volume e ajudam o fio fino.",
+    adaptacao: "Fonte profissional brasileira. O chanel assimétrico e o long bob no ombro aguentam bem o calor, porque dá pra prender a frente.",
     origem: "BR"
   },
   {
     id: "c4",
-    title: "3 cortes de cabelo curto para o verão",
-    tituloPt: "Bob, shaggy e pixie: três curtos para o verão",
-    url: "https://www.belezanaweb.com.br/loucas-por-beleza/3-cortes-de-cabelo-curto-para-apostar-neste-verao/",
-    imageUrl: "https://cdn.gbmedia.com.br/blog/f_auto,q_auto:good/wordpress/prod/sites/1/2019/11/28191123/banner-loucas_va%CC%81-de-curto.png",
-    fonte: "Loucas por Beleza",
-    editoria: "corte",
-    tipo: "dica",
-    estrelas: 3,
-    data: "2023-01-13",
-    resumo: "O texto apresenta três curtos para o calor. O bob, versão moderna do chanel, vai do maxilar ao ombro e aceita acabamento sólido, irregular, graduado ou em camadas, por isso é o indicado para quem corta curto pela primeira vez. O shaggy tem muitas camadas, costuma vir com franja e valoriza a textura natural. O pixie, ou joãozinho, pede ousadia e é o que mais exige manutenção, porque perde a forma conforme cresce.",
-    adaptacao: "Curto é o corte mais prático para o verão do litoral. O shaggy com muitas camadas arma mais com a maresia; o bob graduado segura melhor a forma.",
-    origem: "BR"
-  },
-  {
-    id: "c5",
-    title: "Estes penteados deixam o cabelo fino com aparência mais cheia e encorpada",
-    tituloPt: "Cabelo fino ganha corpo com corte no ombro e base reta",
-    url: "https://www.correiobraziliense.com.br/cbradar/estes-penteados-deixam-o-cabelo-fino-com-aparencia-mais-cheia-e-encorpada/",
-    imageUrl: "https://www.correiobraziliense.com.br/cbradar/wp-content/uploads/2026/11/estes-penteados-deixam-cabelo-fino-aparencia.jpeg",
-    fonte: "Correio Braziliense",
-    editoria: "corte",
-    tipo: "análise",
-    estrelas: 5,
-    data: "2026-11-27",
-    resumo: "A matéria recomenda o corte na altura do ombro, com base reta e poucas camadas, para quem tem fio fino. O argumento é que a ponta cheia dá impressão de densidade, enquanto camadas demais tiram o pouco volume que existe. O texto cita estudo publicado no British Journal of Dermatology segundo o qual o diâmetro do fio no topo da cabeça aumenta até por volta dos 40 a 45 anos e depois começa a diminuir, o que explica a sensação de cabelo mais ralo na maturidade.",
-    adaptacao: "Fala direto com a cliente madura da Luci. Base reta segura melhor o volume também no calor úmido, e o comprimento no ombro ainda permite prender nos dias quentes.",
-    origem: "BR"
-  },
-  {
-    id: "c6",
-    title: "6 cortes de cabelo chanel para quem deseja atualizar o visual em 2026",
-    tituloPt: "Seis versões do chanel e para quem cada uma funciona",
-    url: "https://elle.com.br/beleza/cortes-de-cabelo-chanel",
-    imageUrl: "https://images.elle.com.br/2025/12/520232629_18510000100046807_5375047608064192620_n.jpg",
-    fonte: "Elle Brasil",
-    editoria: "corte",
-    tipo: "análise",
-    estrelas: 4,
-    data: "2025-12-21",
-    resumo: "A Elle Brasil organiza seis variações do chanel. O clássico polido fica no queixo, com risca lateral e pontas alinhadas, e rende mais em cabelo liso. O micro chanel, na altura da boca, pede mandíbula marcada. O chanel com franja reta ganhou textura menos rígida. O chanel longo chega ao ombro. O cacheado usa camadas estratégicas para não formar triângulo. O desfiado dá movimento contínuo a fios finos.",
-    adaptacao: "Chanel é corte de verão por natureza: deixa a nuca livre e seca rápido. O micro chanel exige retoque frequente para manter o desenho.",
-    origem: "BR"
-  },
-  {
-    id: "c7",
-    title: "Haircuts and Hairstyles for Women Over 60",
-    tituloPt: "Cortes para mulheres acima de 60: óculos, fio fino e formato do rosto",
-    url: "https://us.davines.com/blogs/news/haircuts-and-hairstyles-women-over-60",
-    imageUrl: "https://us.davines.com/cdn/shop/articles/1780605636_1780504589_1780504571_1780504483_1780504195_1780504181_1780504049_1780503842_1780503686_1780503626_1780503395_1780503369_1780503357_1780503298_1780503278_1780503037_1780503_a16f0dfc-3a0a-4a28-87ed-80856dc22f1d_600x.jpg?v=1780605680",
-    fonte: "Davines",
-    editoria: "corte",
-    tipo: "dica",
-    estrelas: 5,
-    data: "2026-06-04",
-    resumo: "O guia da Davines para mulheres acima de 60 traz um conselho prático: levar os óculos ao salão, para que a franja e as camadas do rosto sejam cortadas no comprimento certo sobre a haste. Para fio fino ou rarefeito, indica comprimentos curtos e médios, como bob, lob e pixie, e cortes retos ou angulados que dão dimensão. Por formato de rosto: quadrado pede camadas com movimento; redondo, franja lateral ou corte assimétrico e altura no topo, evitando o bob reto; coração, bob clássico ou lob reto.",
-    adaptacao: "Público central da Luci. Franja no calor úmido precisa ser cortada respeitando a textura para não colar na testa.",
-    origem: "Itália"
-  },
-  {
-    id: "c8",
-    title: "Why The Short Hair Skills Gap Is A Business Problem",
-    tituloPt: "Corte curto feminino: a técnica que forma a cliente mais fiel",
-    url: "https://creativeheadmag.com/explore-featured/why-the-short-hair-skills-gap-is-a-business-problem/",
-    imageUrl: "https://creativeheadmag.com/wp-content/uploads/2026/03/2-1.png",
+    title: "What Makes The Ultimate Sassoon Bob? This One Misconception May Mean You're Doing It Wrong",
+    tituloPt: "O bob Sassoon é técnica, não um corte único",
+    url: "https://creativeheadmag.com/techniques/what-makes-the-ultimate-sassoon-bob/",
+    imageUrl: "https://creativeheadmag.com/wp-content/uploads/2024/07/SassoonFlashBob.jpg",
     fonte: "Creative Head",
     editoria: "corte",
     tipo: "análise",
     estrelas: 4,
-    data: "2026-03-12",
-    resumo: "A revista profissional britânica ouve a dona de salão Laura Denton: cabeleireiros recém-formados evitam cabelo curto por falta de prática, e o salão perde clientes por isso. Pela experiência dela, a cliente de corte curto feminino volta a cada 5 a 6 semanas, enquanto a de balayage aparece 2 ou 3 vezes por ano. São números de casa, não estudo formal. A conclusão é que cortar curto bem exige técnica e gera a cliente mais fiel da agenda.",
-    adaptacao: "Argumento de negócio para o studio: corte na tesoura bem feito gera retorno frequente. Os números são de um salão inglês, não do mercado brasileiro.",
+    data: "2024-07-19",
+    resumo: "A revista profissional britânica desmonta a ideia de que o bob Sassoon é sempre reto, chapado e severo: ele é uma técnica e um ponto de partida para várias versões. O comprimento vai da maçã do rosto até encostar no ombro, e o objetivo é uma linha limpa que balança solta. Funciona melhor em fio bem tratado e respeitando a textura natural, do liso ao cacheado. A matéria ainda liga corte e cor: bob de comprimento único pede cor sólida, que faz o fio parecer mais grosso; bob graduado combina com dois tons, mais escuro embaixo; bob em camadas pede luzes para mostrar o movimento.",
+    adaptacao: "Leitura técnica atemporal. A relação entre tipo de bob e tipo de cor é um bom argumento para vender corte e cor juntos.",
     origem: "Reino Unido"
   },
   {
-    id: "p1",
-    title: "I'm Lifting the Veil on Bridal Beauty: Every Elegant Hair, Nail, and Makeup Trend to Know for 2027",
-    tituloPt: "Desfiles de noiva 2027: coque texturizado e efeito molhado",
-    url: "https://www.whowhatwear.com/beauty/bridal-fashion-week-beauty-trends-2027",
-    imageUrl: "https://cdn.mos.cms.futurecdn.net/AJt2UZHTbYVjNwHHRJy69D.gif",
-    fonte: "Who What Wear",
-    editoria: "penteado",
-    tipo: "tendência",
+    id: "c5",
+    title: "Point Cutting Hair: How to Add Texture & Movement",
+    tituloPt: "Picotar as pontas: quando ajuda e quando arma o cabelo",
+    url: "https://www.samvilla.com/blogs/hair-tutorials/how-to-point-cut-hair",
+    imageUrl: "https://www.samvilla.com/cdn/shop/articles/SignatureSeries_Sam_drycut_dcb988ad-852b-4273-b59a-a250214c2e95.jpg?v=1780579447&width=1024",
+    fonte: "Sam Villa",
+    editoria: "corte",
+    tipo: "dica",
     estrelas: 4,
-    data: "2026-04-17",
-    resumo: "Leitura dos desfiles de noiva da temporada 2027 em Nova York. Alexandra Grecco mostrou cortes curtos com dimensão e coques texturizados sob véus amplos, plumas e arranjos aramados. House of Gilles levou cabelo penteado para trás com efeito molhado. Monique Lhuillier e Sarah Seven apostaram em textura com dimensão. Os produtos citados são sprays de textura e cremes antifrizz, para dar corpo sem perder o controle do fio.",
-    adaptacao: "Coque texturizado resiste melhor à umidade do litoral do que o liso polido. O efeito molhado funciona em cerimônia à noite, longe do sol forte.",
+    data: "2025-02-26",
+    resumo: "O educador Sam Villa explica quando picotar com a ponta da tesoura ajuda e quando atrapalha. No fio grosso e liso, a tesoura entra paralela ao fio para tirar peso; inclinada, só marca textura. Corte mais fundo tira mais peso, corte raso deixa a ponta mais suave. No cabelo cacheado, ele contraindica picotar as pontas: tirar peso dali causa frizz e encolhe o cacho; o volume deve sair por dentro, entrelaçando a tesoura na mecha. Outro erro citado é deslizar a tesoura no fio grosso, o que abre a cutícula e arma as pontas.",
+    adaptacao: "Muito útil para Itajaí: com umidade alta, ponta picotada demais e tesoura deslizada no fio grosso viram frizz. Bom material para a Luci explicar por que ela corta de um jeito e não de outro.",
     origem: "EUA"
   },
   {
-    id: "p2",
-    title: "Penteados para casamento: 40 modelos para noiva, madrinha e convidada",
-    tituloPt: "Penteados para casamento: 40 ideias para noiva, madrinha e convidada",
-    url: "https://revista.icasei.com.br/penteados-para-casamento/",
-    imageUrl: "https://revista.icasei.com.br/wp-content/uploads/2025/07/penteado-para-casamento1.jpg",
-    fonte: "Revista iCasei",
-    editoria: "penteado",
+    id: "c6",
+    title: "Tagli medi Autunno-Inverno 2026/27: fascino rétro con spirito contemporaneo",
+    tituloPt: "Cortes médios com pegada retrô: clavicut, boy bob e soft shag",
+    url: "https://www.estetica.it/2026/11/02/tagli-medi-autunno-inverno-2026-27-fascino-retro-con-spirito-contemporaneo/",
+    imageUrl: "https://www.estetica.it/wp-content/uploads/2026/11/tagli_medi_autunno_2026.webp",
+    fonte: "Estetica",
+    editoria: "corte",
     tipo: "tendência",
+    estrelas: 3,
+    data: "2026-11-02",
+    resumo: "A revista italiana aponta três cortes médios para a temporada fria europeia, todos com pegada retrô. O clavicut é um bob alongado na altura da clavícula, com camadas internas leves que dão movimento sem tirar corpo. O boy bob é o mais curto, na linha da mandíbula, com pontas levemente irregulares. O soft shag é a versão suave do repicado, com franja leve e forma propositalmente irregular. Para finalizar, ondas largas com raiz levantada e brilho, à moda dos anos 90, ou textura solta e fosca.",
+    adaptacao: "Lá é inverno. Aqui, o clavicut é o mais fácil de levar no calor; o soft shag pede cuidado com a umidade, que abre volume nas camadas curtas. A imagem da fonte parece gerada por IA.",
+    origem: "Itália"
+  },
+  {
+    id: "c7",
+    title: "What Are 'Love Layers' and Why Are they Trending?",
+    tituloPt: "Love layers: camadas que viram para dentro e desenham o rosto",
+    url: "https://hji.co.uk/what-are-love-layers-and-why-are-they-trending",
+    imageUrl: "https://d3sc42dkmius1e.cloudfront.net/media/1790773919AV_FY27_OFA_PR_Crops_1080x1350_14square.jpg",
+    fonte: "Hairdressers Journal",
+    editoria: "corte",
+    tipo: "curiosidade",
+    estrelas: 3,
+    data: "2026-09-30",
+    resumo: "A revista profissional britânica explica as love layers, camadas curvas que viram para dentro e desenham em volta do rosto o contorno de um coração. O corte é usado com risca no meio e busca um resultado macio, com volume e moldura no rosto. É uma variação das camadas de moldura que trabalha mais a curvatura do que o comprimento.",
+    adaptacao: "Funciona aqui, mas depende de escova. Com umidade e maresia a curva perde forma rápido; vale avisar a cliente que a finalização faz parte do resultado.",
+    origem: "Reino Unido"
+  },
+  {
+    id: "c8",
+    title: "11 Worst Hair Mistakes for Women Over 50",
+    tituloPt: "Os erros de cabelo mais comuns depois dos 50, segundo a AARP",
+    url: "https://www.aarp.org/entertainment/beauty-style/women-worst-hair-mistakes/",
+    imageUrl: null,
+    fonte: "AARP Beleza",
+    editoria: "corte",
+    tipo: "dica",
     estrelas: 4,
-    data: "2026-12-05",
-    resumo: "Guia atualizado em dezembro com 40 ideias separadas por papel: noiva, madrinha, convidada e mães. As tendências citadas são textura natural, coque banana desfeito, coque com nó torcido e pontas soltas, ondas polidas com risca lateral e volume anos 60. Para calor, vento e cerimônia ao ar livre, a indicação é semipreso ou rabo, com fixação flexível e antifrizz. O texto lembra que convidada não usa véu nem coroa de flores.",
-    adaptacao: "Já escrito para o Brasil. Em Itajaí e Balneário Camboriú, casamento de verão ao ar livre torna a fixação flexível obrigatória.",
+    data: null,
+    resumo: "A AARP, associação americana voltada ao público acima dos 50, lista os erros de cabelo mais comuns nessa fase. Para quem tem medo do curto, sugere chegar lá em etapas: long bob, depois bob, depois camadas, só então pixie. Em corte muito curto, pede volume no topo e mechas suaves em volta das orelhas. O primeiro corte da franja deve ser feito por profissional, e a manutenção em casa a seco, porque o fio molhado encolhe ao secar. No cabelo longo, aparar uma ou duas vezes por ano e reduzir calor e química.",
+    adaptacao: "Público certo para a Luci. A ideia de encurtar em etapas é um bom argumento para a cliente que quer mudar mas tem medo, e cria retorno programado.",
+    origem: "EUA"
+  },
+  {
+    id: "p1",
+    title: "8 party season hairstyles for all hair types approved by celebrity stylist Errol Douglas",
+    tituloPt: "Penteado de festa começa pela textura do fio",
+    url: "https://www.hellomagazine.com/healthandbeauty/937653/party-season-hairstyles-celebrity-hairdresser-errol-douglas/",
+    imageUrl: "https://images.hellomagazine.com/horizon/landscape/1200/3904e6fca2fa-gettyimages-2202973887.jpg",
+    fonte: "Hello! Brides",
+    editoria: "penteado",
+    tipo: "dica",
+    estrelas: 4,
+    data: "2026-11-27",
+    resumo: "O cabeleireiro Errol Douglas organiza os penteados de festa pelo tipo de fio, não pela tendência. No liso, sugere ondas com modelador de barril largo, escovadas e finalizadas com spray de brilho leve, ou rabo polido, sempre com protetor térmico. No ondulado, renova a textura com mousse leve e monta um semipreso com presilha ou laço. No cacheado, define com creme leve e prende em rabo alto ou lateral com presilhas de strass. No crespo, hidrata, levanta a raiz e prefere coque com pouca tensão, protegendo as bordas.",
+    adaptacao: "Temporada de festas de fim de ano lá e aqui. No calor e na umidade de Itajaí, o semipreso e o coque com pouca tensão seguram melhor do que onda solta no liso.",
+    origem: "Reino Unido"
+  },
+  {
+    id: "p2",
+    title: "Chuva à vista: veja como proteger a escova da umidade e prolongar a finalização",
+    tituloPt: "Escova que aguenta umidade: o que faz diferença",
+    url: "https://www.correiobraziliense.com.br/revista-do-correio/2026/11/7532304-chuva-a-vista-veja-como-proteger-a-escova-da-umidade-e-prolongar-a-finalizacao.html",
+    imageUrl: "https://midias.correiobraziliense.com.br/_midias/png/2026/11/03/675x450/1_mulhersecandocabelo-68128035.png",
+    fonte: "Correio Braziliense",
+    editoria: "penteado",
+    tipo: "dica",
+    estrelas: 5,
+    data: "2026-11-03",
+    resumo: "O hairstylist Mauricio Pina, diretor artístico do Jacques Janine, explica como fazer a escova resistir à umidade. A base é tirar bem a água do fio antes de escovar, trabalhar em mechas finas e usar protetor térmico, respeitando a temperatura. Ele indica finalizadores termoativados, que selam e dão brilho com o calor do secador, e leave-ins com efeito impermeabilizante em pouca quantidade para não pesar. No acabamento, sérum para assentar o arrepiado e spray fixador para segurar a forma.",
+    adaptacao: "É a realidade de Itajaí o ano todo. Serve de base para a Luci explicar por que a escova dela dura e o que a cliente pode fazer em casa.",
     origem: "BR"
   },
   {
     id: "p3",
-    title: "Penteados para Mãe da Noiva",
-    tituloPt: "Penteado para a mãe da noiva: decote, rosto e teste",
-    url: "https://revista.icasei.com.br/penteados-para-mae-de-noiva/",
-    imageUrl: "https://revista.icasei.com.br/wp-content/uploads/2025/12/shutterstock_2490274003.jpg",
+    title: "Penteado para madrinhas de casamento: +70 inspirações",
+    tituloPt: "Madrinha: convite, vestido e horário decidem o penteado",
+    url: "https://lapisdenoiva.com/penteado-para-madrinhas/",
+    imageUrl: "https://lapisdenoiva.com/wp-content/uploads/2024/11/penteado-para-madrinhas-13-1.webp",
+    fonte: "Lapis de Noiva",
+    editoria: "penteado",
+    tipo: "dica",
+    estrelas: 4,
+    data: "2026-07-20",
+    resumo: "O guia orienta a madrinha a decidir o penteado pelo convite, pelo vestido, pelo rosto e pelo horário. Vestido com pedraria, renda ou estampa pede penteado mais limpo; vestido liso aguenta trança e torcido. À noite, a recomendação é preso ou semipreso; à tarde, o semipreso funciona como coringa. Para cabelo fino, sugere enchimento para dar corpo ao coque. O cabelo solto é apontado como o menos durável e desaconselhado em casamento ao ar livre ou na praia, por causa do vento.",
+    adaptacao: "Matéria brasileira. Madrinhas e convidadas formam um volume grande de penteado na temporada de dezembro a março.",
+    origem: "BR"
+  },
+  {
+    id: "p4",
+    title: "Beauty Protocol: o check-list de cuidados indispensáveis para a produção da noiva",
+    tituloPt: "Teste de penteado: o ensaio que evita surpresa no dia",
+    url: "https://inesquecivelcasamento.com.br/colunas/beleza/beauty-protocol-o-check-list-de-cuidados-indispensaveis-para-a-producao-da-noiva/",
+    imageUrl: "https://inesquecivelcasamento.com.br/wp-content/uploads/2026/06/6-4.png",
+    fonte: "Inesquecivel Casamento",
+    editoria: "penteado",
+    tipo: "dica",
+    estrelas: 5,
+    data: "2026-06-15",
+    resumo: "O check-list trata o teste de penteado como uma das etapas mais importantes da produção da noiva. A orientação é planejar corte, cor, tratamento e alongamento já pensando no penteado escolhido, com folga para ajustes. Cabelo muito liso pode precisar de preparo para ganhar estrutura e segurar grampo. No teste, a noiva deve ir com roupa da cor do vestido, levar véu ou acessório e fotografar com luz natural e artificial, avaliando conforto, firmeza no movimento e reação aos produtos.",
+    adaptacao: "Matéria brasileira. Na temporada de verão, o teste também precisa considerar calor e umidade, simulando o tempo que a noiva vai passar fora do ar-condicionado.",
+    origem: "BR"
+  },
+  {
+    id: "p5",
+    title: "Coques trançados: um penteado atemporal para a noiva",
+    tituloPt: "Coque trançado: o clássico de noiva que segura no vento",
+    url: "https://www.casamentos.com.br/artigos/coques-trancados-um-penteado-atemporal-para-a-noiva--c8766",
+    imageUrl: "https://cdn0.casamentos.com.br/article-vendor/8801/3_2/1280/jpg/aa-735_13_138801.jpeg",
+    fonte: "Casamentos.com.br",
+    editoria: "penteado",
+    tipo: "análise",
+    estrelas: 4,
+    data: "2021-10-02",
+    resumo: "A matéria analisa o coque trançado como clássico de noiva e descreve variações: coque com rosquinha arrematado por trança, trança fazendo papel de tiara, coque baixo com duas tranças embutidas que se encontram na nuca e o estilo holandês, indicado para cerimônia ao ar livre porque segura o fio no vento. O passo a passo básico é dividir o rabo em duas partes, trançar cada uma e enrolar em sentidos opostos na base. Como alonga a silhueta, combina com gola alta e frente única e pede spray de longa duração.",
+    adaptacao: "Clássico que funciona muito bem em casamento de praia e ao ar livre no litoral catarinense.",
+    origem: "BR"
+  },
+  {
+    id: "p6",
+    title: "Penteado de noiva para cabelo curto: 15 ideias e guia completo",
+    tituloPt: "Noiva de cabelo curto: o acessório faz o papel do volume",
+    url: "https://revista.icasei.com.br/penteado-de-noiva-para-cabelo-curto/",
+    imageUrl: "https://revista.icasei.com.br/wp-content/uploads/2025/08/penteado-de-noiva-para-cabelo-curto-destaque.jpg",
     fonte: "Revista iCasei",
     editoria: "penteado",
     tipo: "dica",
     estrelas: 5,
     data: "2026-12-05",
-    resumo: "O guia orienta a mãe da noiva a escolher o penteado começando pelo vestido. Decote fechado pede cabelo preso. Decote de um ombro só leva o volume para o lado vazio. Rosto redondo pede altura no topo; testa larga pede volume arredondado, sem topo alto. Cabelo curto vai bem com textura polida e topete discreto; cabelo médio, com semipreso ou coque baixo de risca lateral. A recomendação final é fazer teste levando o brinco e a foto do decote.",
-    adaptacao: "Une penteado e o público maduro da Luci. Temporada de casamento no Brasil vai de dezembro a março.",
-    origem: "BR"
-  },
-  {
-    id: "p4",
-    title: "Vai passar o Réveillon na praia? Cinco penteados bonitos que não precisam de cabelo perfeitamente alinhado",
-    tituloPt: "Réveillon na praia: cinco penteados que aceitam vento e umidade",
-    url: "https://www.correiobraziliense.com.br/cbradar/penteados-reveillon-praia-2027/",
-    imageUrl: "https://www.correiobraziliense.com.br/cbradar/wp-content/uploads/2026/11/Hairstyles_at_beach_22e82863-1.jpg",
-    fonte: "Correio Braziliense",
-    editoria: "penteado",
-    tipo: "dica",
-    estrelas: 5,
-    data: "2026-11-19",
-    resumo: "Cinco penteados para a virada na praia que aceitam vento e umidade: coque baixo solto, trança lateral frouxa, semipreso com piranha, rabo baixo com laço e cachos naturais. O texto lembra que a maresia mexe na definição dos cachos sem necessariamente estragar o visual. Pede acessórios firmes, mas sem machucar, e cita a Academia Americana de Dermatologia sobre o risco de alopecia de tração com penteados apertados usados com frequência.",
-    adaptacao: "Cenário exato de Itajaí e Balneário Camboriú no fim do ano. Serve para Réveillon e para casamento pé na areia.",
-    origem: "BR"
-  },
-  {
-    id: "p5",
-    title: "9 inspirações para penteado para formatura",
-    tituloPt: "Nove penteados de formatura que aguentam da colação à pista",
-    url: "https://elle.com.br/beleza/penteado-para-formatura",
-    imageUrl: "https://images.elle.com.br/2026/01/penteado-para-formatura.png",
-    fonte: "Elle Brasil",
-    editoria: "penteado",
-    tipo: "tendência",
-    estrelas: 4,
-    data: "2026-01-16",
-    resumo: "A Elle reúne nove penteados de formatura pensados para durar da colação até a pista. Entram efeito molhado com risca lateral funda, coque baixo, rabo polido, ondas Old Hollywood e rabo com franja esculpida. Completam a lista nagô com volume, coque alto desfeito, nagô terminando em coque baixo e semipreso com laço de cetim ou veludo.",
-    adaptacao: "Dezembro e janeiro concentram formaturas no Brasil. No calor, rabo polido e nagô com coque são os que menos desmontam.",
-    origem: "BR"
-  },
-  {
-    id: "p6",
-    title: "Beleza da noiva 2026: 13 tendências de maquiagem e penteado",
-    tituloPt: "Beleza da noiva: coque banana, nó torcido e ondas anos 40",
-    url: "https://www.constancezahn.com/beleza-da-noiva-2025-10-tendencias-de-maquiagem-e-penteado/",
-    imageUrl: "https://www.constancezahn.com/wp-content/uploads/2025/12/destaque-materia-constance-zahn-tendencias-beleza-noiva.jpg",
-    fonte: "Constance Zahn",
-    editoria: "penteado",
-    tipo: "tendência",
-    estrelas: 4,
-    data: "2026-10-02",
-    resumo: "Editorial de noiva com cabelo assinado por profissionais brasileiros. Aparecem o coque com nó torcido e ponta solta, o coque banana esculpido e sua versão desfeita, o volume anos 60 e o coque à la Bardot com franjinha. Para quem prefere solto, as ondas polidas anos 40 com risca lateral.",
-    adaptacao: "Referência nacional de noivas. O coque banana esculpido pede base firme e preparo do fio para resistir à umidade do litoral.",
+    resumo: "O guia, atualizado em dezembro de 2026, mostra que cabelo curto também tem penteado de noiva, apoiado em acessório e textura. Tiara com brilho e grampos decorados funcionam à noite; flores e presilhas delicadas, de dia; tiara fina combina com corte reto. Véu pesado tipo catedral é desaconselhado em corte muito curto, com preferência por casquete ou véu médio. A firmeza depende de grampo de qualidade, e o teste deve ser feito junto da última prova do vestido, com os mesmos produtos do dia.",
+    adaptacao: "Liga penteado e corte: a noiva que cortou curto não precisa deixar crescer. Bom gancho para a Luci, que vende os dois serviços.",
     origem: "BR"
   },
   {
     id: "p7",
-    title: "\"Have you done something jolly with your hair?\": the Eugène Waver magazine",
-    tituloPt: "Eugène Waver: a revista que registrou o permanente dos anos 1920",
-    url: "https://www.vam.ac.uk/blog/museum-life/have-you-done-something-jolly-with-your-hair-the-eugene-waver-magazine-in-the-national-art-librarys-trade-literature-collection",
-    imageUrl: "https://www.vam.ac.uk/blog/wp-content/uploads/2016/02/Eugene-competition_57465ab585dfa3ab6903bab40e4252c7.jpg",
-    fonte: "V&A Museum",
+    title: "From Delicate Details to Edwardian Curls: The 13 Bridal Hair Trends You'll See Everywhere in 2026",
+    tituloPt: "Noivas: coque baixo com volume no topo e mechas do rosto bem desenhadas",
+    url: "https://www.whowhatwear.com/beauty/hair/wedding-hair-trends-2026",
+    imageUrl: "https://cdn.mos.cms.futurecdn.net/Rgwdi9ugTARHWj9Z3zcJ89-1920-80.jpg",
+    fonte: "Who What Wear",
     editoria: "penteado",
-    tipo: "história",
-    estrelas: 3,
-    data: "2016-02-17",
-    resumo: "O blog do museu V&A apresenta a Eugène Waver, revista profissional de cabeleireiros publicada pela Eugene Ltd, de Londres, guardada em 19 volumes de 1928 a 1947. Ela mostra como o permanente do método Eugène exigia ao menos 24 sachês de vapor, bobs próprios e secador elétrico, num momento em que as mulheres trocavam o cabelo longo pelo bob ondulado. Na guerra a revista encolheu por falta de papel, e a fábrica passou a produzir peças para aviões.",
-    adaptacao: "Curiosidade histórica. Ajuda a explicar por que a onda marcada sempre dependeu de técnica e preparo.",
-    origem: "Reino Unido"
-  },
-  {
-    id: "k1",
-    title: "Will Pantone Make A Splash With Its 2027 Color Of The Year?",
-    tituloPt: "Aqua Splash, cor Pantone de 2027, chega ao cabelo em doses pequenas",
-    url: "https://creativeheadmag.com/industry-news/will-pantone-make-a-splash-with-its-2027-color-of-the-year",
-    imageUrl: "https://creativeheadmag.com/wp-content/uploads/2026/12/Untitled-13-October-2026-at-13.36.50-4-1.png",
-    fonte: "Creative Head",
-    editoria: "cor",
-    tipo: "curiosidade",
-    estrelas: 3,
-    data: "2026-12-02",
-    resumo: "A Pantone escolheu o Aqua Splash, um azul esverdeado, como cor de 2027, e a revista profissional britânica ouviu coloristas sobre o uso no cabelo. A sugestão é aplicar de forma pontual: véu aqua sobre loiro, gloss gelado, mechas pastel ou contraste com bases neutras quentes. Os profissionais veem o tom como contraponto aos beges e marrons das últimas temporadas.",
-    adaptacao: "No verão o cloro já esverdeia o loiro sem querer. Aqua no cabelo, aqui, pede cuidado redobrado com piscina e mar, e não é cor para todo mundo.",
-    origem: "Reino Unido"
-  },
-  {
-    id: "k2",
-    title: "Cherry cola é o tom que vai dominar os cabelos em 2027?",
-    tituloPt: "Cherry cola: o castanho com reflexo cereja que aposta em 2027",
-    url: "https://stealthelook.com.br/cherry-cola-e-o-tom-que-vai-dominar-os-cabelos-em-2027/",
-    imageUrl: "https://static.stealthelook.com.br/wp-content/uploads/2026/11/cherry-cola-cabelo-tendencia-2027-788x1024.png",
-    fonte: "Steal the Look",
-    editoria: "cor",
-    tipo: "tendência",
-    estrelas: 5,
-    data: "2026-11-19",
-    resumo: "O cherry cola une base castanha média ou escura com reflexos vermelhos, acaju e um toque violeta: parece castanho dentro de casa e mostra a cereja no sol. Em castanho natural, muitas vezes dispensa descoloração; cabelo preto já tingido pode precisar clarear, e loiro precisa de pré-pigmentação. Como o vermelho desbota rápido, a matéria indica shampoo sem sulfato, máscara para cabelo colorido e gloss tonalizante a cada 15 dias.",
-    adaptacao: "Porta de entrada para o ruivo, que é foco da Luci. No verão o reflexo desbota mais rápido com sol e mar; a manutenção precisa ser combinada antes.",
-    origem: "BR"
-  },
-  {
-    id: "k3",
-    title: "Winter 2027's Biggest Hair Color Trends Are All About Dimension",
-    tituloPt: "Maple brunette e cranberry velvet: as cores de dimensão da temporada",
-    url: "https://www.bustle.com/beauty/winter-2027-hair-color-trends",
-    imageUrl: "https://imgix.bustle.com/uploads/image/2026/11/11/89edf12a/newsidebyside_template001.jpeg?w=1200&h=630&fit=crop&crop=focalpoint&fm=jpg&fp-x=0.4986&fp-y=0.4939",
-    fonte: "Bustle",
-    editoria: "cor",
     tipo: "tendência",
     estrelas: 3,
-    data: "2026-11-11",
-    resumo: "A revista americana lista oito cores com foco em dimensão: maple brunette, um castanho com luzes âmbar; muted red em tons de pêssego e damasco; buttery blonde; cranberry velvet, vermelho frutado com fundo violeta que desbota rápido e pede retoque frequente; mink bronde; dusty rose; glossed espresso; e pearl blonde.",
-    adaptacao: "Tendência de inverno no hemisfério norte. O maple brunette é praticamente um moreno iluminado e funciona bem aqui; o cranberry velvet desbota ainda mais rápido com sol e mar.",
+    data: "2026-02-25",
+    resumo: "A lista de tendências de noiva destaca o coque baixo com volume no topo, ao lado do coque esculpido, do coque estruturado e da banana com textura. A cabeleireira Carla Zuniga fala em cachos delicados de inspiração eduardiana: leve elevação no topo, mechas emoldurando o rosto, trança ou torcido e detalhes finos, numa leitura moderna sem cara de fantasia. As mechas da frente devem ser modeladas e intencionais, não fios caídos.",
+    adaptacao: "Temporada de casamento do hemisfério norte que chega aqui agora. No calor, o coque baixo com volume no topo é mais confortável que preso alto e segura melhor que cacho solto.",
     origem: "EUA"
   },
   {
+    id: "k1",
+    title: "Da máscara ao protetor térmico: 14 produtos de cabelo que não podem faltar no verão",
+    tituloPt: "Verão: os produtos que protegem fio e cor de sol, mar e piscina",
+    url: "https://elle.com.br/beleza/produtos-de-cabelo-para-o-verao",
+    imageUrl: "https://images.elle.com.br/2026/12/produtos-de-cabelo-14.png",
+    fonte: "Elle Brasil",
+    editoria: "cor",
+    tipo: "produto",
+    estrelas: 5,
+    data: "2026-12-04",
+    resumo: "A Elle reuniu 14 produtos para proteger o fio de sol, mar e piscina, com preços pesquisados em dezembro de 2026. Das marcas prioritárias aparecem a máscara SU da Davines, nutritiva para depois do sol, o leave-in pós-sol Invigo Sun da Wella Professionals, com pró-vitamina B5 e vitamina E para preservar a cor, a bruma Hydra Air da Truss, com filtro UV e proteção térmica, e a Color Brillianz Mask da Keune, para cabelo colorido. Pela matéria, filtro UV e antioxidante são a defesa da cor no verão, e mar e piscina pedem enxágue e produto específico.",
+    adaptacao: "Quatro marcas prioritárias numa lista só, todas vendidas no Brasil (preços em reais na matéria; Davines e Keune também na Beleza na Web). Bom material para indicação de home care no verão.",
+    origem: "BR"
+  },
+  {
+    id: "k2",
+    title: "How Women are Rewriting the Rules of Grey Hair",
+    tituloPt: "French Blending: integrar os brancos em vez de cobrir tudo",
+    url: "https://www.salontoday.com/articles/how-women-are-rewriting-the-rules-of-grey-hair",
+    imageUrl: "https://beauty-assets.bobitstudios.com/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,w_1200,h_630/Sophie_Galabru_Juliette_Paulet_Allary_Editions2_smolqh.jpg",
+    fonte: "Salon Today",
+    editoria: "cor",
+    tipo: "análise",
+    estrelas: 5,
+    data: "2026-07-21",
+    resumo: "A matéria apresenta o French Blending, serviço da L'Oréal Professionnel que integra o fio branco em vez de cobrir tudo, com resultado em várias dimensões e manutenção mais leve. O colorista Pierrick Beringer diz que o serviço exige diagnóstico, teoria da cor e boa distribuição das mechas. Ele lista ainda mescla de brancos, iluminação, dimensão e neutralização como serviços para quem decide assumir o grisalho. O argumento de negócio é que a cliente que assume o branco continua indo ao salão; só muda o tipo de serviço.",
+    adaptacao: "Ligação direta com a Luci, instrutora L'Oréal, e com o público maduro do corte. Antes de anunciar o serviço com esse nome, confirmar se ele está disponível na rede L'Oréal no Brasil.",
+    origem: "EUA"
+  },
+  {
+    id: "k3",
+    title: "Quer ficar ruiva? O guia definitivo dos tons, cuidados e segredos da cor perfeita",
+    tituloPt: "Ruivo pelo subtom da pele, e a manutenção que ninguém conta",
+    url: "https://stealthelook.com.br/quer-ficar-ruiva-o-guia-definitivo-dos-tons-cuidados-e-segredos-da-cor-perfeita/",
+    imageUrl: "https://static.stealthelook.com.br/wp-content/uploads/2026/08/th/th_guia-do-ruivo-dicas-steal-the-look-beleza-cabelos-cuidados-capa.png",
+    fonte: "Steal the Look",
+    editoria: "cor",
+    tipo: "dica",
+    estrelas: 4,
+    data: "2026-08-05",
+    resumo: "Guia de tons de ruivo pelo subtom da pele. Pele de subtom frio combina com vermelho intenso, marsala e acobreado escuro; a de subtom quente, com ruivo claro, acobreado dourado e ruivo nude. Cabelo escuro ou com química precisa de descoloração ou decapagem antes, e tonalizante sem amônia serve para testar a cor. Teste de mecha e de sensibilidade são obrigatórios. Na manutenção, água morna a fria, shampoo para cabelo colorido, máscara pigmentante a cada 15 a 20 dias, retoque de raiz a cada 30 a 40 dias e finalizador com filtro UV.",
+    adaptacao: "Matéria brasileira. No verão, o filtro UV e o enxágue com água doce depois do mar fazem mais diferença no ruivo do que em qualquer outra cor.",
+    origem: "BR"
+  },
+  {
     id: "k4",
-    title: "Copper Hair: How to Find Your Shade & Keep It Vibrant This Fall",
-    tituloPt: "Ruivo acobreado: como escolher o tom e fazer durar",
-    url: "https://us.davines.com/blogs/news/copper-hair",
-    imageUrl: "https://us.davines.com/cdn/shop/articles/copper_shopify_600x.jpg?v=1788194779",
+    title: "Hair Reset: All the Benefits of Deep Cleansing",
+    tituloPt: "Limpeza profunda: tirar sal, cloro e resíduo sem ressecar",
+    url: "https://us.davines.com/blogs/news/benefits-of-deep-cleansing",
+    imageUrl: "https://us.davines.com/cdn/shop/articles/deep_cleansing_shopify_600x.jpg?v=1796144773",
     fonte: "Davines",
     editoria: "cor",
     tipo: "dica",
-    estrelas: 5,
-    data: "2026-08-31",
-    resumo: "O guia da Davines divide o acobreado em claro, médio e escuro e associa cada faixa ao subtom da pele. A marca avisa que o cobre pode perder intensidade em cerca de 4 semanas e recomenda lavar de 2 a 3 vezes por semana com água fria, evitar shampoo antirresíduo, cloro e UV, e retocar a cada 6 a 8 semanas. Também desaconselha tinta de caixa pelo risco de resultado manchado.",
-    adaptacao: "O conteúdo técnico vale integralmente para o verão brasileiro. A linha Alchemic Copper não tem venda confirmada no Brasil e não deve ser indicada como produto.",
+    estrelas: 4,
+    data: null,
+    resumo: "O blog da Davines explica que o cabelo acumula oleosidade, condicionador, leave-in, minerais da água dura, areia e sal. Esse acúmulo tira o brilho, pesa o fio e pode irritar o couro cabeludo. O shampoo comum não dá conta, e o de limpeza profunda usa tensoativos mais fortes e agentes quelantes, que tiram mineral do fio. A frequência depende da rotina: quem vai ao mar ou à piscina ou usa muito finalizador precisa mais. Usar demais resseca e fragiliza, então a indicação é combinar com o profissional. O produto citado é o SOLU Shampoo, à venda no Brasil na Beleza na Web.",
+    adaptacao: "Muito pertinente para Itajaí no verão, com maresia e praia. Vale como pauta de tratamento, desde que a Luci deixe claro que é com moderação.",
     origem: "Itália"
   },
   {
     id: "k5",
-    title: "Vitamino Color Spectrum: nova era da proteção da cor",
-    tituloPt: "Vitamino Color Spectrum: proteção da cor no dia da coloração",
-    url: "https://negociosdebeleza.beautyfair.com.br/cabelo-e-gestao/vitamino-color-spectrum-blindagem-cor/",
-    imageUrl: "https://negociosdebeleza.beautyfair.com.br/wp-content/uploads/2025/04/SITE-NdeB-2-4.jpg",
-    fonte: "Beauty Fair",
+    title: "Get the Formula: Creating Beautiful Dimension, Then Gloss",
+    tituloPt: "Moreno iluminado em três tempos: luz, profundidade e brilho",
+    url: "https://www.modernsalon.com/products/dimension-then-gloss",
+    imageUrl: "https://beauty-assets.bobitstudios.com/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,w_1200,h_630/MOROCCANOIL_AFTER_IMAGE_jqfhoq.png",
+    fonte: "Modern Salon",
     editoria: "cor",
-    tipo: "produto",
+    tipo: "dica",
     estrelas: 4,
-    data: "2026-03-05",
-    resumo: "A linha Vitamino Color Spectrum, da L'Oréal Professionnel, tem quatro produtos com ácido ferúlico e ácido cítrico e promete manter a cor vibrante por até 100 dias, preservando brilho, tom e contraste. No salão existe o protocolo Spectrum Blindagem da Cor, aplicado no mesmo dia da coloração. A matéria cita dado da marca segundo o qual três em cada quatro brasileiras colorem o cabelo.",
-    adaptacao: "Marca prioritária e linha profissional distribuída no Brasil. Bom complemento de ticket na temporada de sol; os números são da própria marca.",
-    origem: "BR"
+    data: "2026-11-11",
+    resumo: "A colorista Grethe Helen Sagmoen monta um castanho iluminado em três etapas. As luzes são feitas com pó descolorante em ox 20 volumes, e as mechas mais escuras com coloração 6 em ox 10. Depois vem um esfumado de raiz com tonalizante em ox 5 volumes misturado a condicionador. Por fim, um gloss 7 em ox 5 do comprimento às pontas para uniformizar o tom e dar brilho. O raciocínio é clarear, devolver profundidade e só então matizar e dar brilho.",
+    adaptacao: "A fórmula usa coloração Moroccanoil, sem venda confirmada no Brasil; vale o raciocínio, que a Luci aplica com as marcas que já usa. No verão, o gloss final ajuda a cor a não amarelar com sol.",
+    origem: "EUA"
   }
 ];
 const pautas = [
@@ -472,268 +472,276 @@ const pautas = [
   "servico": "Corte na tesoura",
   "publico": "Mulheres maduras e de meia-idade",
   "pilar": "Corte é decisão",
-  "img": "c5",
+  "img": "c3",
   "fontes": [
-   "c5",
-   "c7"
+   "c2",
+   "c3"
   ],
-  "tema": "Cabelo afinou depois dos 40? O corte resolve antes do produto",
-  "porque": "Puxa o carro-chefe (corte na tesoura) e fala com a base de clientes maduras. Tem dado científico citável e espaço para a Luci defender que cortar é decisão, não perda.",
+  "tema": "Depois dos 50, o corte começa no pescoço",
+  "porque": "Puxa o carro-chefe, corte na tesoura, e fala com a base de clientes acima dos 50. Dá espaço para a Luci defender que mudar o corte nessa fase é escolha, não perda.",
   "slides": [
    {
-    "t": "Seu cabelo afinou depois dos 40? Antes de trocar de shampoo, troque o corte.",
-    "arte": "Close de ponta de cabelo fino contra fundo creme; título em Inter 600 burgundy, tesoura discreta no canto."
+    "t": "Depois dos 50, eu olho primeiro pro seu pescoço. Depois pro seu rosto.",
+    "arte": "Close lateral de nuca e linha do maxilar em luz de janela, fundo creme; título em Inter 600 burgundy."
    },
    {
-    "t": "Não é impressão. Estudo no British Journal of Dermatology mostra que o fio do topo engrossa até uns 40, 45 anos e depois afina.",
-    "arte": "Fundo café, número 40 grande em Pinyon Script creme, texto em Inter."
+    "t": "Com o tempo, a mudança aparece mais embaixo: maxilar, queixo e pescoço. O formato do rosto muda menos do que a gente pensa.",
+    "arte": "Fundo café, perfil desenhado em traço musgo com a linha da mandíbula marcada."
    },
    {
-    "t": "Fio mais fino pede ponta mais cheia. Base reta, sem desbaste, faz o comprimento parecer mais denso.",
-    "arte": "Foto de bancada: Luci alinhando a base com tesoura, luz natural da janela."
+    "t": "Por isso o corte que ficava ótimo aos 35 às vezes começa a pesar. Não é você. É o desenho que parou de acompanhar.",
+    "arte": "Foto de cabelo comprido parado, sem movimento, em tom dessaturado."
    },
    {
-    "t": "Altura do ombro ou da clavícula é o ponto de equilíbrio: tem volume, prende no calor e aceita escova ou secagem natural.",
-    "arte": "Ilustração em linha musgo marcando ombro e clavícula sobre silhueta."
+    "t": "O que eu faço: escolho onde o cabelo termina olhando a mandíbula. Um desnível leve na frente já alonga e levanta o rosto.",
+    "arte": "Luci marcando com o pente a altura do queixo na cliente, mão e tesoura em foco."
    },
    {
-    "t": "Camada demais rouba o volume que sobrou. Quando entra, é por dentro, sem aparecer.",
-    "arte": "Comparativo lado a lado em desenho: camada aparente versus camada interna."
+    "t": "Camada que começa na maçã do rosto, ou uma franja leve, leva o olhar pra cima. É trabalho de tesoura.",
+    "arte": "Detalhe da camada da frente caindo na maçã do rosto, luz quente."
    },
    {
-    "t": "Usa óculos? Leve no dia do corte. Franja e camadas do rosto precisam assentar certinho sobre a haste.",
-    "arte": "Detalhe de óculos apoiados sobre franja leve, fundo cinza claro."
+    "t": "Volume demais nas laterais alarga o rosto. De menos, deixa tudo caído. O ponto certo muda de mulher pra mulher.",
+    "arte": "Três silhuetas simples em linha burgundy sobre creme: lateral cheia, caída e equilibrada."
    },
    {
-    "t": "Na minha cadeira, prefiro tirar alguns centímetros a manter um comprimento que o fio já não sustenta.",
-    "arte": "Retrato da Luci de perfil, vista do porto ao fundo, frase em La Belle Aurore."
+    "t": "O chanel assimétrico, mais curto atrás e mais longo na frente, costuma alongar o pescoço. Funciona muito bem nessa fase.",
+    "arte": "Foto de perfil de chanel assimétrico, fundo cinza claro."
    },
    {
-    "t": "Quer saber qual altura funciona no seu fio? Me chama no WhatsApp e a gente conversa antes da tesoura.",
-    "arte": "Fundo burgundy, CTA em creme, ícone de chave pequeno."
+    "t": "O erro que eu mais vejo é manter o mesmo comprimento por hábito. Cortar depois dos 50 não é desistir. É escolher de novo.",
+    "arte": "Retrato da Luci com o porto ao fundo; frase em La Belle Aurore sobreposta."
+   },
+   {
+    "t": "Faz tempo que seu corte é o mesmo? Me chama no WhatsApp e vem conversar comigo antes de decidir.",
+    "arte": "Fundo burgundy, CTA em creme, chave pequena no rodapé."
    }
   ],
-  "legenda": "Com o tempo o fio afina, principalmente no topo da cabeça. Não é descuido, é biologia. O comprimento que antes tinha corpo passa a pesar e abrir nas pontas, e muita gente tenta resolver só com produto. Produto ajuda, mas quem devolve a sensação de cabelo cheio é o corte: base reta, pouca camada aparente e a altura certa para o seu fio. Eu prefiro tirar alguns centímetros e entregar um cabelo que parece denso do que manter um comprimento que não se sustenta. Cada fio tem um ponto de equilíbrio, e é isso que eu procuro quando corto. Se você sente que o seu cabelo mudou, salva este post e me chama no WhatsApp para a gente conversar antes de qualquer decisão.",
-  "hashtags": "#cortenatesoura #cabelofino #cortedecabelofeminino #cabelomaduro #cortenoombro #cabelo40mais #cabeleireiraitajai #salaoitajai #itajai #balneariocamboriu #valedoitajai"
+  "legenda": "Quando uma cliente de 50 e poucos anos senta na minha cadeira, eu olho primeiro pra linha do maxilar e pro pescoço. É ali que o tempo aparece mais, e é ali que o corte pode ajudar ou atrapalhar. Um desnível leve na frente, camada começando na maçã do rosto, uma franja que não pesa: são detalhes de tesoura que levantam o rosto sem precisar de nada radical. O erro que eu mais vejo é manter o mesmo comprimento por anos, só porque sempre foi assim. Seu rosto mudou, seu cabelo mudou, e o corte pode acompanhar. Se faz tempo que você corta igual, me chama no WhatsApp. A gente conversa antes de qualquer tesoura.",
+  "hashtags": "#cortenatesoura #cortefeminino #cabelo50mais #chanelassimetrico #visagismo #cortedecabelofeminino #cabeleireiraitajai #salaoitajai #itajai #balneariocamboriu #valedoitajai"
  },
  {
   "id": "pa2",
   "editoria": "corte",
-  "servico": "Corte na tesoura",
-  "publico": "Mulheres que querem manter comprimento com leveza",
+  "servico": "Corte na tesoura (franja)",
+  "publico": "Mulheres maduras e de meia-idade",
   "pilar": "Conversa de cadeira",
-  "img": "c2",
+  "img": "c1",
   "fontes": [
-   "c2",
-   "c1"
+   "c1",
+   "c8"
   ],
-  "tema": "Camadas invisíveis: o corte de 2027 trabalha por dentro",
-  "porque": "Tendência nova e técnica, que valoriza o domínio da tesoura. Fala com quem não quer perder comprimento e ainda tem gancho local: menos degrau aparente arma menos com a umidade.",
+  "tema": "Franja depois dos 50: a pergunta é qual, não se pode",
+  "porque": "Puxa corte na tesoura e cria retorno frequente, porque franja pede manutenção. Fala com a cliente madura que acha que passou da idade e deixa a Luci discordar de um tabu.",
   "slides": [
    {
-    "t": "Um dos cortes de 2027 que mais me interessa é justamente o que não aparece.",
-    "arte": "Fundo creme, título grande em Inter 600; sobreposição sutil de Pinyon Script com a palavra invisível."
+    "t": "Franja tem idade? Não. Mas tem critério, e é isso que eu converso com cada cliente.",
+    "arte": "Close de franja cortininha em mulher madura, fundo creme; título burgundy."
    },
    {
-    "t": "Camada invisível: comprimentos escalonados por dentro, que tiram peso e dão movimento sem marcar degrau.",
-    "arte": "Diagrama em linhas musgo mostrando mechas internas mais curtas sob o comprimento."
+    "t": "Muita mulher acha que passou da hora. Na verdade, a franja certa suaviza a testa e leva o olhar pros olhos.",
+    "arte": "Fundo café, frase em Inter creme, tesoura discreta."
    },
    {
-    "t": "De fora, o cabelo parece inteiro. Quando mexe, ele se move. Essa é a diferença para o repicado.",
-    "arte": "Vídeo curto em loop ou foto com cabelo em movimento, fundo neutro."
+    "t": "A cortininha, aberta no meio e mais longa nas laterais, é a mais fácil de usar. Cresce bonita e dá pra prender.",
+    "arte": "Foto da cortininha de frente, luz natural."
    },
    {
-    "t": "Serve para quem quer manter comprimento e está cansada de cabelo pesado, sem forma, que só fica bom preso.",
-    "arte": "Foto de costas, cabelo longo solto, luz lateral."
+    "t": "O franjão, que começa na altura dos olhos, muda o visual sem tirar comprimento. Bom pra quem tem medo de cortar.",
+    "arte": "Foto de franjão longo com comprimento no ombro."
    },
    {
-    "t": "Em Itajaí tem um bônus: menos degrau aparente, menos volume armando com umidade e maresia.",
-    "arte": "Foto do porto de Itajaí desfocada ao fundo com texto em creme."
+    "t": "A franja de lado, em diagonal, é a mais discreta. Boa pra quem quer testar sem susto.",
+    "arte": "Foto de franja de lado; seta fina em musgo mostrando a diagonal."
    },
    {
-    "t": "Cabeleireiros lá fora também apontam o midi na clavícula, com camadas internas sutis para a ponta não afinar.",
-    "arte": "Silhueta com marcação na clavícula, paleta burgundy e creme."
+    "t": "Agora, o cuidado: o primeiro corte da franja tem que ser feito por profissional. É ele que define o desenho.",
+    "arte": "Luci cortando franja com a tesoura na vertical, mão em foco."
    },
    {
-    "t": "Gosto dessa tendência porque é técnica, não foto. Mas não serve para todo fio: no muito fino, base reta resolve melhor.",
-    "arte": "Retrato da Luci com tesoura na mão, olhar para a câmera, fundo café."
+    "t": "E se for aparar em casa, corte seco, nunca molhado. O fio molhado estica, e quando seca a franja sobe.",
+    "arte": "Ilustração simples: mecha molhada comprida e mecha seca mais curta, lado a lado."
    },
    {
-    "t": "Salva para mostrar na hora do corte. E se quiser avaliar o seu, me chama no WhatsApp.",
-    "arte": "Fundo burgundy, CTA em creme, ícone de salvar."
+    "t": "Eu não indico franja pela foto da moda. Indico pelo seu redemoinho, pela sua testa e pelo tempo que você tem de manhã.",
+    "arte": "Retrato da Luci na estação, frase em La Belle Aurore."
+   },
+   {
+    "t": "Pensando em franja pro verão? Salva esse post e me chama no WhatsApp pra gente ver qual é a sua.",
+    "arte": "Fundo burgundy, CTA creme, ícone de salvar."
    }
   ],
-  "legenda": "Camada invisível é uma das técnicas que eu mais gosto de usar em 2027, porque ela não depende de foto bonita: depende de técnica. São comprimentos escalonados por dentro, que tiram peso e devolvem movimento sem aquele degrau marcado do repicado. De fora, o cabelo parece inteiro. Quando você mexe, ele se move. Aqui em Itajaí tem uma vantagem a mais: menos degrau aparente significa menos volume armando com a umidade. Mas eu sou sincera: não é para todo cabelo. Em fio muito fino, às vezes a base reta entrega mais densidade, e eu vou te dizer isso na cadeira. Salva este post para mostrar no dia do corte e me chama no WhatsApp se quiser avaliar o seu.",
-  "hashtags": "#cortenatesoura #camadasinvisiveis #cortedecabelo2027 #cabelolongo #cortefeminino #tendenciacabelo #cabeleireiraitajai #itajai #balneariocamboriu #valedoitajai"
+  "legenda": "Sempre aparece alguém na minha cadeira dizendo que não tem mais idade pra franja. Eu discordo. O que muda com o tempo é o tipo de franja, não a permissão de usar. A cortininha aberta no meio é a mais fácil de levar e cresce sem drama. O franjão muda o visual sem mexer no comprimento. A de lado é a mais discreta, ótima pra quem quer testar. O que eu levo em conta é o redemoinho, a testa, a textura do fio e quanto tempo você tem pra arrumar de manhã. E um conselho de amiga: o primeiro corte deixa comigo, e se for aparar em casa, faça com o cabelo seco. Quer saber qual combina com você? Salva o post e me chama no WhatsApp.",
+  "hashtags": "#franja #franjacortininha #cortefeminino #cortenatesoura #cabelo50mais #cortedecabelofeminino #cabeleireiraitajai #itajai #balneariocamboriu #valedoitajai"
  },
  {
   "id": "pa3",
   "editoria": "penteado",
-  "servico": "Penteado",
-  "publico": "Mães de noivas e madrinhas",
-  "pilar": "Novo pilar sugerido: Dia do sim",
-  "img": "p3",
+  "servico": "Penteado de noiva com teste",
+  "publico": "Noivas da temporada de verão",
+  "pilar": "Dia do sim (pilar novo sugerido)",
+  "img": "p4",
   "fontes": [
-   "p3",
-   "p2"
+   "p4",
+   "p6"
   ],
-  "tema": "Mãe da noiva: o penteado começa pelo decote",
-  "porque": "Penteado é a especialidade e dezembro abre a temporada de casamento. A mãe da noiva junta o serviço de penteado com o público maduro que já é base do studio.",
+  "tema": "Teste de penteado: o ensaio que tira o susto do dia",
+  "porque": "Puxa penteado de noiva, a especialidade, bem no começo da temporada de casamentos. Transforma o teste em serviço com valor percebido e mostra o cuidado da Luci com cada detalhe.",
   "slides": [
    {
-    "t": "Mãe da noiva: o penteado não começa no cabelo. Começa no decote.",
-    "arte": "Foto de detalhe de decote e nuca com coque baixo, fundo creme."
+    "t": "O penteado da noiva não se decide no dia do casamento. Se decide no teste.",
+    "arte": "Noiva de costas com coque baixo, luz de janela, fundo creme; título burgundy."
    },
    {
-    "t": "Vestido fechado no pescoço pede cabelo preso. A linha fica limpa e o rosto aparece.",
-    "arte": "Ilustração em linha de gola alta com coque baixo, traço burgundy."
+    "t": "O teste é quando a gente descobre se o penteado segura, se fica confortável e se aparece bem na foto.",
+    "arte": "Fundo café, três palavras em destaque: segura, conforto, foto."
    },
    {
-    "t": "Decote de um ombro só: o volume vai para o lado que ficou vazio.",
-    "arte": "Ilustração de decote assimétrico com cabelo caindo do lado oposto."
+    "t": "Por isso eu peço: vem com uma blusa da cor do vestido e traz o véu, a tiara ou o acessório que você vai usar.",
+    "arte": "Flat lay de véu, tiara e grampos sobre tecido creme."
    },
    {
-    "t": "Rosto redondo ganha com altura no topo. Testa larga pede volume arredondado, sem topo alto.",
-    "arte": "Dois perfis lado a lado em linha musgo, legenda curta em Inter."
+    "t": "A gente fotografa com luz natural e com luz de festa. Penteado lindo no espelho às vezes some na foto.",
+    "arte": "Duas fotos do mesmo penteado, uma em luz natural e outra em luz quente."
    },
    {
-    "t": "Cabelo curto também tem penteado: textura polida e um topete discreto mudam tudo.",
-    "arte": "Foto de cabelo curto finalizado com brilho, luz suave."
+    "t": "Também testo a firmeza: você mexe a cabeça, abaixa, abraça. Casamento é movimento, não é pose.",
+    "arte": "Foto em movimento leve, noiva virando o rosto, penteado firme."
    },
    {
-    "t": "Cabelo médio: semipreso ou coque baixo com risca lateral. Elegante e aguenta a festa inteira.",
-    "arte": "Foto de coque baixo com risca lateral, vista de três quartos."
+    "t": "Cabelo muito liso às vezes precisa de preparo pra segurar grampo. O teste mostra isso com tempo de ajustar.",
+    "arte": "Detalhe de mão da Luci colocando grampo na base do coque."
    },
    {
-    "t": "Teste de penteado não é luxo. Leve o brinco e a foto do vestido.",
-    "arte": "Flat lay na bancada: brinco, foto do vestido impressa, grampos."
+    "t": "O ideal é marcar perto da última prova do vestido, com corte, cor e tratamento já resolvidos antes.",
+    "arte": "Calendário simples em linha musgo marcando a semana do teste."
    },
    {
-    "t": "Na minha cadeira, a mãe da noiva recebe o mesmo cuidado da noiva. Ela também vai estar em todas as fotos.",
-    "arte": "Retrato da Luci finalizando um penteado, fundo café, frase em La Belle Aurore."
+    "t": "Eu sempre recomendo o teste. Não é burocracia. É o que me deixa tranquila, e deixa você tranquila também.",
+    "arte": "Retrato da Luci sorrindo na estação, frase em La Belle Aurore."
    },
    {
-    "t": "Casamento na família nesta temporada? Me chama no WhatsApp para marcar o teste.",
-    "arte": "Fundo burgundy, CTA em creme, símbolo de chave."
+    "t": "Vai casar no verão? Me chama no WhatsApp pra gente marcar o seu teste com calma.",
+    "arte": "Fundo burgundy, CTA creme, chave pequena."
    }
   ],
-  "legenda": "Quando o assunto é casamento, quase toda a atenção vai para a noiva. Mas a mãe da noiva também passa o dia inteiro diante da câmera, abraçando todo mundo e aparecendo nas fotos que ficam para a família. Por isso eu começo o penteado dela pelo vestido: decote fechado pede cabelo preso, decote de um ombro leva o volume para o outro lado, e o formato do rosto define onde a altura entra. O teste é a hora de acertar tudo com calma, levando o brinco e a foto do vestido. Na minha cadeira, ela recebe o mesmo cuidado da noiva. Tem casamento na família nesta temporada? Me chama no WhatsApp para marcar o teste.",
-  "hashtags": "#penteadomaedanoiva #maedanoiva #penteadocasamento #penteadoparafesta #coquebaixo #casamentoitajai #noivasitajai #casamentobalneariocamboriu #itajai #valedoitajai"
+  "legenda": "Muita noiva chega achando que o teste de penteado é só pra escolher o modelo. É bem mais do que isso. É no teste que a gente vê se o penteado segura com você se mexendo, se o grampo incomoda, se a tiara fica firme e como tudo aparece nas fotos, com luz natural e com luz de festa. Por isso eu peço que você venha com uma roupa da cor do vestido e traga o véu ou o acessório do dia. O melhor momento é perto da última prova do vestido, com corte, cor e tratamento já feitos. Eu sempre recomendo o teste, porque é ele que tira o susto do grande dia. Vai casar nesta temporada? Me chama no WhatsApp e vamos marcar o seu.",
+  "hashtags": "#testedepenteado #penteadodenoiva #penteadoparacasamento #noivadeverao #noivas2027 #cabeleireiraitajai #noivasitajai #itajai #balneariocamboriu #valedoitajai"
  },
  {
   "id": "pa4",
   "editoria": "penteado",
-  "servico": "Penteado",
-  "publico": "Convidadas de Réveillon e casamentos ao ar livre",
+  "servico": "Penteado de noiva (e corte curto)",
+  "publico": "Noivas de cabelo curto",
   "pilar": "Conversa de cadeira",
-  "img": "p4",
+  "img": "p6",
   "fontes": [
-   "p4",
-   "p2"
+   "p6",
+   "p7"
   ],
-  "tema": "Festa no litoral: o penteado que aceita vento e maresia",
-  "porque": "Cabe no momento (Réveillon, casamento pé na areia) e no território: Itajaí e Balneário Camboriú. Dá espaço para a Luci explicar a técnica por trás da durabilidade.",
+  "tema": "Cabelo curto também tem penteado de noiva",
+  "porque": "Puxa penteado e conversa com corte: a noiva que ama o curto não precisa deixar crescer. Pauta pouco explorada, que mostra repertório técnico da Luci.",
   "slides": [
    {
-    "t": "Réveillon na praia com cabelo bonito à meia-noite? Dá, se o penteado for pensado para a maresia.",
-    "arte": "Foto do mar ao entardecer em Balneário Camboriú, texto em creme sobre faixa burgundy."
+    "t": "Cortou curto e vai casar? Calma. Você não precisa deixar crescer pra ter um penteado de noiva.",
+    "arte": "Noiva de cabelo curto com tiara fina, fundo creme; título burgundy."
    },
    {
-    "t": "O fio absorve umidade e incha. Por isso escova lisa em beira de praia dura pouco.",
-    "arte": "Ilustração simples de fio seco e fio inchado, traço café."
+    "t": "No cabelo curto, quem faz o papel do volume é o acessório. E a textura que a gente cria nos fios.",
+    "arte": "Fundo café, detalhe de grampos decorados em close."
    },
    {
-    "t": "Coque baixo solto: aceita vento, deixa a nuca livre e fica melhor com o passar da noite.",
-    "arte": "Foto de coque baixo com fios soltos, luz dourada."
+    "t": "Pra casamento à noite, eu gosto de tiara com brilho ou grampos bordados. De dia, flores pequenas e presilhas delicadas.",
+    "arte": "Dois quadros: acessório noturno com brilho e acessório diurno com flores."
    },
    {
-    "t": "Trança lateral frouxa e semipreso com piranha seguram o cabelo sem exigir alinhamento perfeito.",
-    "arte": "Duas fotos lado a lado, trança e semipreso, fundo creme."
+    "t": "Se o seu corte é reto, uma tiara fina valoriza a linha. Ela não briga com o desenho do cabelo.",
+    "arte": "Foto de chanel reto com tiara fina, luz lateral."
    },
    {
-    "t": "Cacheada? Assuma a textura. A maresia mexe na definição, mas não estraga o visual.",
-    "arte": "Foto de cachos naturais ao vento, vista de costas."
+    "t": "As mechas da frente ficam bem modeladas. Fio solto de propósito, nunca fio caído.",
+    "arte": "Detalhe da mecha do rosto modelada, fundo cinza claro."
    },
    {
-    "t": "Fixação flexível e antifrizz no lugar de spray pesado. Penteado duro em dia úmido quebra.",
-    "arte": "Flat lay de grampos, piranha e borrifador, sem marca aparente."
+    "t": "Véu longo e pesado não combina com corte bem curto. Um véu médio ou um casquete fica mais leve e harmonioso.",
+    "arte": "Silhuetas em linha burgundy comparando véu longo e véu médio."
    },
    {
-    "t": "Cuidado com o apertado demais: tração frequente pode causar queda. Acessório firme, sem machucar.",
-    "arte": "Detalhe de laço de cetim prendendo rabo baixo."
+    "t": "O que segura tudo é grampo de qualidade e um teste feito com os mesmos produtos do dia.",
+    "arte": "Flat lay de grampos, spray e pente sobre a bancada do studio."
    },
    {
-    "t": "Eu prefiro um penteado que respira e chega inteiro ao fim da festa a um impecável que desmonta na primeira hora.",
-    "arte": "Retrato da Luci com vista do porto ao fundo, frase em La Belle Aurore."
+    "t": "Eu acho noiva de cabelo curto linda justamente porque ela não se esconde. O penteado só precisa acompanhar essa coragem.",
+    "arte": "Retrato da Luci com o porto ao fundo, frase em La Belle Aurore."
    },
    {
-    "t": "Vai ter festa no fim do ano? Me chama no WhatsApp para reservar seu horário de penteado.",
-    "arte": "Fundo burgundy, CTA em creme, ícone de chave."
+    "t": "Noiva de cabelo curto? Salva esse post e me chama no WhatsApp pra gente desenhar o seu.",
+    "arte": "Fundo burgundy, CTA creme, ícone de salvar."
    }
   ],
-  "legenda": "Quem mora no litoral sabe: escova lisa e beira de praia não combinam. O fio absorve a umidade do ar, incha e o penteado perde a forma. A saída não é encher de spray. É escolher um penteado que aceita o vento: coque baixo solto, trança frouxa, semipreso com piranha, rabo baixo com laço. Para quem é cacheada, assumir a textura costuma dar o resultado mais bonito da noite. E um cuidado que eu sempre reforço: penteado apertado demais, repetido com frequência, machuca o couro cabeludo e pode causar queda. Eu prefiro um penteado que respira e chega inteiro ao fim da festa. Vai ter Réveillon ou casamento na praia? Me chama no WhatsApp para reservar seu horário.",
-  "hashtags": "#penteadodepraia #penteadoreveillon #penteadoparafesta #coquebaixo #casamentonapraia #cabeleireiraitajai #reveillonbalneariocamboriu #itajai #balneariocamboriu #valedoitajai"
+  "legenda": "Toda temporada aparece noiva de cabelo curto achando que vai ter que escolher entre o corte que ama e um penteado bonito. Não vai. No cabelo curto, o acessório e a textura fazem o trabalho que o volume faz no cabelo longo. À noite, tiara com brilho ou grampos bordados. De dia, flores pequenas e presilhas delicadas. Se o corte é reto, uma tiara fina valoriza a linha. O véu também muda: em vez de um véu longo e pesado, eu prefiro um véu médio ou um casquete. E as mechas da frente ficam modeladas, nunca caídas. A firmeza vem de grampo bom e de teste feito com os mesmos produtos do dia. Vai casar de cabelo curto? Me chama no WhatsApp.",
+  "hashtags": "#noivadecabelocurto #penteadodenoiva #penteadocabelocurto #tiaradenoiva #noivadeverao #cabeleireiraitajai #noivasitajai #itajai #balneariocamboriu #valedoitajai"
  },
  {
   "id": "pa5",
   "editoria": "cor",
-  "servico": "Coloração (ruivos)",
-  "publico": "Mulheres que buscam transformação de cor",
-  "pilar": "Novo pilar sugerido: Cor com verdade",
-  "img": "k4",
+  "servico": "Coloração (integração de brancos e moreno iluminado)",
+  "publico": "Mulheres maduras com fios brancos",
+  "pilar": "Cor com verdade (pilar novo sugerido)",
+  "img": "k2",
   "fontes": [
-   "k4",
-   "k2"
+   "k2",
+   "k5"
   ],
-  "tema": "Ruivo no verão: o cobre dura se você souber cuidar",
-  "porque": "Puxa o serviço de ruivos, cereja do bolo da cor. Começo do verão é o momento de alinhar expectativa de manutenção, e o cherry cola funciona como porta de entrada para quem tem medo de mudar.",
+  "tema": "Grisalho: dá pra parar de cobrir tudo sem parecer descuido",
+  "porque": "Puxa coloração para o mesmo público do corte e usa a credencial de instrutora L'Oréal. Dá para a Luci ter opinião: cor é escolha, não obrigação de idade.",
   "slides": [
    {
-    "t": "Ruivo é a cor que mais desbota. No verão, desbota mais rápido. Dá para segurar.",
-    "arte": "Close de mecha acobreada contra a luz, fundo creme."
+    "t": "Cansou de retocar a raiz a cada três semanas? Existe um meio do caminho entre cobrir tudo e assumir de vez.",
+    "arte": "Close de raiz com fios brancos misturados ao castanho, fundo creme; título burgundy."
    },
    {
-    "t": "O cobre pode perder intensidade em cerca de 4 semanas. Retoque a cada 6 a 8 semanas mantém a cor viva.",
-    "arte": "Linha do tempo simples em musgo marcando semanas 4 e 8."
+    "t": "A ideia é integrar os brancos. Em vez de esconder cada fio, a cor trabalha junto com eles.",
+    "arte": "Fundo café, ilustração de mechas brancas e castanhas entrelaçadas em linha creme."
    },
    {
-    "t": "Escolha pelo subtom: cobre claro, médio ou escuro, puxado para vinho e cereja. Cada pele pede um.",
-    "arte": "Cartela de três mechas lado a lado, fotografada na bancada."
+    "t": "Assim a raiz cresce sem aquela faixa marcada. A diferença entre o branco e a sua cor fica bem mais suave.",
+    "arte": "Antes e depois só da linha da raiz, em desenho simples."
    },
    {
-    "t": "Quer começar devagar? O cherry cola é castanho dentro de casa e cereja no sol. Em castanho natural, muitas vezes sem descolorir.",
-    "arte": "Foto de cabelo castanho com reflexo vermelho sob sol da janela."
+    "t": "O caminho que eu sigo: luzes finas perto da raiz e no contorno do rosto. Elas disfarçam o contraste do branco.",
+    "arte": "Luci separando mecha fina com o pente de cauda, papel alumínio na bancada."
    },
    {
-    "t": "Lave de 2 a 3 vezes por semana, com água fria ou morna. Água quente acelera o desbotamento.",
-    "arte": "Ícone de gota em burgundy, texto em Inter sobre creme."
+    "t": "Depois, algumas mechas mais escuras devolvem profundidade. Sem elas, o cabelo fica claro e sem vida.",
+    "arte": "Detalhe de comprimento com luz e sombra, castanho iluminado."
    },
    {
-    "t": "Sol, cloro e mar são os maiores inimigos. Chapéu, protetor capilar e enxágue com água doce depois da praia.",
-    "arte": "Foto de chapéu de palha sobre cabelo acobreado, mar ao fundo."
+    "t": "No fim, um tonalizante suave une tudo e dá brilho. É ele que deixa a cor com cara de natural.",
+    "arte": "Cabelo em movimento com brilho, luz de janela."
    },
    {
-    "t": "Shampoo sem sulfato e máscara para cabelo colorido. Antirresíduo fica longe da semana da cor.",
-    "arte": "Flat lay neutro de frascos sem marca visível."
+    "t": "A L'Oréal Professionnel trabalha esse raciocínio num serviço chamado French Blending. A manutenção fica mais leve.",
+    "arte": "Fundo creme, nome do serviço em Inter 600 café, tipografia limpa."
    },
    {
-    "t": "Eu não vendo ruivo como cor fácil. É compromisso. Mas quando a cliente entende a manutenção, é a cor que mais transforma.",
-    "arte": "Retrato da Luci aplicando cor, fundo café, frase em La Belle Aurore."
+    "t": "Não acredito em regra de idade pra cor. Tem cliente que quer cobrir tudo, e tudo bem. Eu só quero que seja escolha.",
+    "arte": "Retrato da Luci na estação, frase em La Belle Aurore."
    },
    {
-    "t": "Pensando em ruivo neste verão? Salva o post e me chama no WhatsApp para uma avaliação.",
-    "arte": "Fundo burgundy, CTA em creme, ícone de salvar."
+    "t": "Quer conversar sobre seus brancos? Me chama no WhatsApp pra uma avaliação de cor.",
+    "arte": "Fundo burgundy, CTA creme, chave pequena."
    }
   ],
-  "legenda": "Ruivo é uma das cores que eu mais gosto de fazer, e justamente por isso eu prefiro ser honesta: é a cor que mais desbota, e no verão o sol, o cloro e o mar aceleram tudo. O cobre pode perder intensidade em cerca de quatro semanas, então retoque entre seis e oito semanas faz parte do combinado. Em casa, lave com água fria ou morna, use shampoo sem sulfato e máscara para cabelo colorido, e enxágue com água doce depois da praia. Para quem quer começar devagar, o cherry cola é um caminho: parece castanho dentro de casa e mostra o vermelho no sol. Pensando em mudar neste verão? Salva o post e me chama no WhatsApp para uma avaliação.",
-  "hashtags": "#cabeloruivo #ruivoacobreado #cherrycola #coloracaoprofissional #cuidadoscomacor #colorista #cabeleireiraitajai #itajai #balneariocamboriu #valedoitajai"
+  "legenda": "Tem muita cliente que chega cansada da raiz marcada a cada três semanas e com medo de assumir o grisalho de uma vez. Existe um meio do caminho, e eu gosto muito dele: integrar os brancos em vez de cobrir cada fio. Luzes finas perto da raiz e no rosto disfarçam o contraste, mechas mais escuras devolvem profundidade e um tonalizante suave une tudo com brilho. A raiz cresce sem aquela faixa, e o retoque deixa de ser uma corrida contra o calendário. A L'Oréal Professionnel trabalha esse raciocínio no French Blending. Não existe certo e errado aqui. Tem quem prefira cobrir tudo, e tudo bem. O importante é ser uma escolha sua. Quer conversar sobre seus brancos? Me chama no WhatsApp.",
+  "hashtags": "#cabelogrisalho #transicaogrisalha #integracaodebrancos #morenoiluminado #coloracaoprofissional #lorealprofessionnel #colorista #cabeleireiraitajai #itajai #balneariocamboriu #valedoitajai"
  }
 ];
-const reservas = [{"tema": "Chanel: seis versões, um critério (rosto, fio e manutenção)", "editoria": "corte", "fontes": ["c6", "c4"], "linha": "Corte na tesoura para mulheres maduras, pilar Corte é decisão, usando o guia de chanel da Elle Brasil e os curtos de verão da Loucas por Beleza."}, {"tema": "Formatura: o penteado que aguenta da colação à pista", "editoria": "penteado", "fontes": ["p5", "p2"], "linha": "Penteado para formandas e debutantes, pilar Dia do sim, com rabo polido, nagô com coque e semipreso com fixação flexível para o calor."}];
+const reservas = [{"tema": "Escova que aguenta a umidade de Itajaí", "editoria": "penteado", "fontes": ["p2"], "linha": "Escova e finalização para clientes de corte e cor, pilar Conversa de cadeira: base bem seca, mecha fina, finalizador termoativado e o que a cliente faz em casa."}, {"tema": "Madrinha: o convite, o vestido e o horário decidem o penteado", "editoria": "penteado", "fontes": ["p3", "p5"], "linha": "Penteado para madrinhas e convidadas, pilar Dia do sim: vestido carregado pede penteado limpo, enchimento para fio fino e coque trançado para casamento ao ar livre."}];
 
-const ED = {corte:{nome:"Cortes",lead:"O corte que sustenta o cabelo sozinho",sub:"Tendências de 2027, cabelo fino na maturidade, cortes depois dos 60 e o curto que fideliza."},
-            penteado:{nome:"Penteados",lead:"Temporada de casamento, formatura e Réveillon",sub:"Desfiles de noiva 2027, mãe da noiva, formatura e penteados que aguentam calor, vento e umidade."},
-            cor:{nome:"Cor e Química",lead:"Ruivos, castanhos e proteção da cor no verão",sub:"Cherry cola, maple brunette, cobre que dura e a cor Pantone de 2027 vista por coloristas."}};
+const ED = {corte:{nome:"Cortes",lead:"Depois dos 50, o corte se desenha pela mandíbula",sub:"Franja em qualquer idade, visagismo depois dos 50, o bob Sassoon como técnica e o picotado que arma o fio na umidade."},
+            penteado:{nome:"Penteados",lead:"Teste, madrinhas e noiva de cabelo curto",sub:"O teste de penteado como etapa da noiva, acessórios para o curto, coque trançado no vento e escova que aguenta umidade."},
+            cor:{nome:"Cor e Química",lead:"Grisalho integrado, ruivo e proteção de verão",sub:"French Blending da L'Oréal, moreno iluminado em três etapas, ruivo pelo subtom e home care para sol, mar e piscina."}};
 const byId = Object.fromEntries(materias.map(m => [m.id, m]));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtData = d => { if(!d) return "sem data"; const [y,m,dd] = d.split("-"); const meses=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"]; return `${+dd} ${meses[+m-1]} ${y}`; };
@@ -755,7 +763,7 @@ function armFallbacks(root){
 }
 
 // hero
-const heroIds = ["p3","c1","p6"];
+const heroIds = ["p6","c1","k3"];
 document.getElementById("collage").innerHTML = heroIds.map(id => `<div class="ph">${mediaHTML(byId[id])}</div>`).join("");
 
 // pautas
@@ -767,7 +775,7 @@ document.getElementById("pgrid").innerHTML = pautas.map((p,i) => {
 document.getElementById("reservas").innerHTML = "<b>Reservas:</b> " + reservas.map(r => esc(r.tema)).join(" &nbsp;/&nbsp; ");
 
 // editorias
-const featured = {corte:"c5", penteado:"p2", cor:"k4"};
+const featured = {corte:"c2", penteado:"p4", cor:"k2"};
 ["corte","penteado","cor"].forEach((ed, idx) => {
   const wrap = document.querySelector(`[data-ed="${ed}"]`);
   const f = byId[featured[ed]];
